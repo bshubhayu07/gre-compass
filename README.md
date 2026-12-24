@@ -1,5 +1,7 @@
 # GRE Compass
 
+**Live Demo (GitHub Pages):** [https://bshubhayu07.github.io/gre-compass/](https://bshubhayu07.github.io/gre-compass/)
+
 A secure, mobile-first, zero-login web application giving students (primarily from India) a plain-language guide to the **GRE**, **graduate programs abroad**, and **education financing**.
 
 ## Key Features
@@ -93,6 +95,9 @@ docker compose up -d --build
 # Check health:
 curl http://localhost:3000/api/health
 ```
+
+### Option C — GitHub Pages (Static Export)
+Deployed automatically via `.github/workflows/pages.yml` (`STATIC_EXPORT=1`) to **[https://bshubhayu07.github.io/gre-compass/](https://bshubhayu07.github.io/gre-compass/)**. Enable **Settings → Pages → Source: GitHub Actions** once on the repository. In static mode, the recommender runs directly in the browser using the verified seed dataset (`#state=` share links stay client-side).
 
 ## Disclaimers
 - Information is indicative and changes often. Always confirm with the official university, ETS, or lender website.
