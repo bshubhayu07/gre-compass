@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
     "A free, privacy-first guide built primarily for students from India: understand the GRE, build a study plan, explore 42 universities across 6 countries, and calculate education loan EMIs.",
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
+      { url: `${basePath}/favicon.svg`, type: "image/svg+xml" },
+      { url: `${basePath}/favicon.ico`, sizes: "any" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: `${basePath}/apple-touch-icon.png`, sizes: "180x180" }],
   },
-  manifest: "/manifest.webmanifest",
+  manifest: `${basePath}/manifest.webmanifest`,
   openGraph: {
     title: "GRE Compass — Friendly Guide to the GRE, MS Abroad & Loans",
     description:
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     siteName: "GRE Compass",
     images: [
       {
-        url: "/og-image.png",
+        url: `${basePath}/og-image.png`,
         width: 1200,
         height: 630,
         alt: "GRE Compass — A calm, honest guide to the GRE and studying abroad",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     title: "GRE Compass — Friendly Guide to the GRE, MS Abroad & Loans",
     description:
       "Free, privacy-first guide for students from India planning the GRE, MS abroad, and education loans.",
-    images: ["/og-image.png"],
+    images: [`${basePath}/og-image.png`],
   },
   robots: {
     index: true,

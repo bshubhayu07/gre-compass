@@ -94,7 +94,8 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
   };
 
   const copyLink = async () => {
-    const url = `${window.location.origin}/compare?slugs=${encodeURIComponent(
+    const base = window.location.pathname.replace(/\/$/, "");
+    const url = `${window.location.origin}${base}?slugs=${encodeURIComponent(
       selectedSlugs.join(","),
     )}`;
     try {

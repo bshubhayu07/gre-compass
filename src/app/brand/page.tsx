@@ -16,19 +16,27 @@ const PALETTE = [
   { name: "Forest Mint", hex: "#48BE90 / #1B7A57", role: "Open-book chevron fold" },
 ];
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const DOWNLOADS = [
-  { label: "Icon (color)", file: "/brand/icon-color.svg" },
-  { label: "Icon (dark bg)", file: "/brand/icon-dark.svg" },
-  { label: "Icon (mono black)", file: "/brand/icon-mono-black.svg" },
-  { label: "Icon (mono white)", file: "/brand/icon-mono-white.svg" },
-  { label: "Horizontal (color)", file: "/brand/logo-horizontal-color.svg" },
-  { label: "Horizontal (dark bg)", file: "/brand/logo-horizontal-dark.svg" },
-  { label: "Horizontal (mono black)", file: "/brand/logo-horizontal-mono-black.svg" },
-  { label: "Horizontal (mono white)", file: "/brand/logo-horizontal-mono-white.svg" },
-  { label: "Stacked (color)", file: "/brand/logo-stacked-color.svg" },
-  { label: "Stacked (dark bg)", file: "/brand/logo-stacked-dark.svg" },
-  { label: "Wordmark (color)", file: "/brand/wordmark-color.svg" },
-  { label: "Wordmark (dark bg)", file: "/brand/wordmark-dark.svg" },
+  { label: "Icon (color)", file: `${basePath}/brand/icon-color.svg` },
+  { label: "Icon (dark bg)", file: `${basePath}/brand/icon-dark.svg` },
+  { label: "Icon (mono black)", file: `${basePath}/brand/icon-mono-black.svg` },
+  { label: "Icon (mono white)", file: `${basePath}/brand/icon-mono-white.svg` },
+  { label: "Horizontal (color)", file: `${basePath}/brand/logo-horizontal-color.svg` },
+  { label: "Horizontal (dark bg)", file: `${basePath}/brand/logo-horizontal-dark.svg` },
+  {
+    label: "Horizontal (mono black)",
+    file: `${basePath}/brand/logo-horizontal-mono-black.svg`,
+  },
+  {
+    label: "Horizontal (mono white)",
+    file: `${basePath}/brand/logo-horizontal-mono-white.svg`,
+  },
+  { label: "Stacked (color)", file: `${basePath}/brand/logo-stacked-color.svg` },
+  { label: "Stacked (dark bg)", file: `${basePath}/brand/logo-stacked-dark.svg` },
+  { label: "Wordmark (color)", file: `${basePath}/brand/wordmark-color.svg` },
+  { label: "Wordmark (dark bg)", file: `${basePath}/brand/wordmark-dark.svg` },
 ];
 
 export default function BrandPage() {
@@ -65,20 +73,20 @@ export default function BrandPage() {
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/logo-horizontal-color.svg"
+            src={`${basePath}/brand/logo-horizontal-color.svg`}
             alt="GRE Compass horizontal logo on light background"
             className="h-auto max-h-14 w-auto max-w-full self-start"
           />
           <div className="flex flex-wrap items-center gap-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/logo-stacked-color.svg"
+              src={`${basePath}/brand/logo-stacked-color.svg`}
               alt="GRE Compass stacked logo"
               className="h-24 w-auto max-w-full"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/wordmark-color.svg"
+              src={`${basePath}/brand/wordmark-color.svg`}
               alt="GRE Compass wordmark"
               className="h-8 w-auto max-w-full"
             />
@@ -94,20 +102,20 @@ export default function BrandPage() {
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/logo-horizontal-dark.svg"
+            src={`${basePath}/brand/logo-horizontal-dark.svg`}
             alt="GRE Compass horizontal logo on dark background"
             className="h-auto max-h-14 w-auto max-w-full self-start"
           />
           <div className="flex flex-wrap items-center gap-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/logo-stacked-dark.svg"
+              src={`${basePath}/brand/logo-stacked-dark.svg`}
               alt="GRE Compass stacked logo dark variant"
               className="h-24 w-auto max-w-full"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/wordmark-dark.svg"
+              src={`${basePath}/brand/wordmark-dark.svg`}
               alt="GRE Compass wordmark dark variant"
               className="h-8 w-auto max-w-full"
             />
@@ -123,7 +131,7 @@ export default function BrandPage() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/logo-horizontal-mono-black.svg"
+            src={`${basePath}/brand/logo-horizontal-mono-black.svg`}
             alt="GRE Compass single-color black logo"
             className="h-11 w-auto"
           />
@@ -135,7 +143,7 @@ export default function BrandPage() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/logo-horizontal-mono-white.svg"
+            src={`${basePath}/brand/logo-horizontal-mono-white.svg`}
             alt="GRE Compass single-color white logo"
             className="h-11 w-auto"
           />

@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
+const isStaticExport = process.env.STATIC_EXPORT === "1";
+const basePath = isStaticExport
+  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "/gre-compass")
+  : "";
 
 const cspDirectives = [
   "default-src 'self'",
@@ -35,15 +39,28 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  ...(process.env.DOCKER_BUILD === "1" ? { output: "standalone" } : {}),
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
-      },
-    ];
-  },
+  images: { unoptimized: true },
+  ...(isStaticExport
+    ? {
+        output: "export",
+        trailingSlash: true,
+        ...(basePath ? { basePath } : {}),
+      }
+    : process.env.DOCKER_BUILD === "1"
+      ? { output: "standalone" }
+      : {}),
+  ...(!isStaticExport
+    ? {
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: securityHeaders,
+            },
+          ];
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;

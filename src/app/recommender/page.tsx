@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RecommenderClient } from "@/components/RecommenderClient";
+import { getProgramCandidates } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "University Recommender Wizard",
@@ -8,7 +9,10 @@ export const metadata: Metadata = {
     "Step-by-step university recommender with GPA/CGPA/percentage converter, transparent Ambitious/Target/Safe grouping, GRE-optional flags, and privacy-first shareable links.",
 };
 
-export default function RecommenderPage() {
+export default async function RecommenderPage() {
+  const staticPrograms =
+    process.env.STATIC_EXPORT === "1" ? await getProgramCandidates() : undefined;
+
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl space-y-2 text-center">
@@ -27,7 +31,7 @@ export default function RecommenderPage() {
         </p>
       </div>
 
-      <RecommenderClient />
+      <RecommenderClient staticPrograms={staticPrograms} />
     </div>
   );
 }

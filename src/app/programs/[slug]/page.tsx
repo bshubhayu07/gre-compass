@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { getProgramBySlug } from "@/lib/queries";
+import { getProgramBySlug, getProgramCandidates } from "@/lib/queries";
 import { formatGrePolicyLabel, formatMoney, formatTierLabel } from "@/lib/format";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { ScoreRangeBar } from "@/components/Charts";
 
 export const revalidate = 86400;
+
+export async function generateStaticParams() {
+  const programs = await getProgramCandidates();
+  return programs.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,

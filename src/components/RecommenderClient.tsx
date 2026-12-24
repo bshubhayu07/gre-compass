@@ -14,7 +14,12 @@ import {
 } from "lucide-react";
 import { COUNTRIES, FIELDS_OF_STUDY, type RecommendRequestInput } from "@/lib/validation";
 import { convertGpa, type GpaScale } from "@/lib/gpa";
-import type { RecommendationOutput, RecommendedProgram } from "@/lib/recommender";
+import {
+  recommendPrograms,
+  type ProgramCandidate,
+  type RecommendationOutput,
+  type RecommendedProgram,
+} from "@/lib/recommender";
 import { formatGrePolicyLabel, formatMoney } from "@/lib/format";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { ScoreRangeBar } from "@/components/Charts";
@@ -80,7 +85,11 @@ function subscribeShortlist(cb: () => void) {
   };
 }
 
-export function RecommenderClient() {
+export function RecommenderClient({
+  staticPrograms,
+}: {
+  staticPrograms?: ProgramCandidate[];
+} = {}) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<RecommendRequestInput>(DEFAULT_FORM);
   const [result, setResult] = useState<RecommendationOutput | null>(null);
@@ -112,27 +121,35 @@ export function RecommenderClient() {
     }
   }, [form.gpaValue, form.gpaScale]);
 
-  const submitRecommendation = useCallback(async (payload: RecommendRequestInput) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/recommend", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data?.error ?? "Could not compute recommendations.");
+  const submitRecommendation = useCallback(
+    async (payload: RecommendRequestInput) => {
+      setLoading(true);
+      setError(null);
+      if (staticPrograms && staticPrograms.length > 0) {
+        setResult(recommendPrograms(staticPrograms, payload));
+        setLoading(false);
         return;
       }
-      setResult(data as RecommendationOutput);
-    } catch {
-      setError("Network error while fetching recommendations. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+      try {
+        const res = await fetch("/api/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setError(data?.error ?? "Could not compute recommendations.");
+          return;
+        }
+        setResult(data as RecommendationOutput);
+      } catch {
+        setError("Network error while fetching recommendations. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [staticPrograms],
+  );
 
   useEffect(() => {
     // Load shareable state from URL hash (#state=...) asynchronously so scores stay out of HTTP GET logs
@@ -141,6 +158,16 @@ export function RecommenderClient() {
     const decoded = decodeShareState(hash.slice(7));
     if (!decoded) return;
     let active = true;
+    if (staticPrograms && staticPrograms.length > 0) {
+      queueMicrotask(() => {
+        if (!active) return;
+        setForm(decoded);
+        setResult(recommendPrograms(staticPrograms, decoded));
+      });
+      return () => {
+        active = false;
+      };
+    }
     fetch("/api/recommend", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -159,7 +186,7 @@ export function RecommenderClient() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [staticPrograms]);
 
   const toggleShortlist = (slug: string) => {
     const next = shortlist.includes(slug)
@@ -188,7 +215,8 @@ export function RecommenderClient() {
 
   const handleCopyShareLink = async () => {
     const encoded = encodeShareState(form);
-    const shareUrl = `${window.location.origin}/recommender#state=${encoded}`;
+    const base = window.location.pathname.replace(/\/$/, "");
+    const shareUrl = `${window.location.origin}${base}#state=${encoded}`;
     window.history.replaceState(null, "", `#state=${encoded}`);
     try {
       await navigator.clipboard.writeText(shareUrl);
