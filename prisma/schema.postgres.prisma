@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Production PostgreSQL schema mirror of prisma/schema.prisma.
+// Used on Vercel (Neon / Supabase) and Docker Compose PostgreSQL deployments.
+
+model University {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  name                String
+  shortName           String
+  city                String
+  country             String
+  tier                String
+  isPublic            Boolean   @default(true)
+  rankingSource       String
+  rankingDisplay      String
+  acceptanceRatePct   Float?
+  internationalNote   String?
+  websiteUrl          String
+  sourceUrl           String
+  lastVerifiedAt      String
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  programs            Program[]
+
+  @@index([country])
+  @@index([tier])
+}
+
+model Program {
+  id                    String     @id @default(cuid())
+  slug                  String     @unique
+  universityId          String
+  university            University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  field                 String
+  degreeName            String
+  durationMonths        Int
+  intakeFall            Boolean    @default(true)
+  intakeSpring          Boolean    @default(false)
+  grePolicy             String
+  grePolicyNote         String?
+  greQuantLow           Int?
+  greQuantHigh          Int?
+  greVerbalLow          Int?
+  greVerbalHigh         Int?
+  greAwaMin             Float?
+  gpaMin4               Float?
+  tuitionAmount         Int?
+  tuitionCurrency       String
+  tuitionPeriod         String
+  tuitionUsdApprox      Int?
+  livingCostUsdApprox   Int?
+  ieltsMin              Float?
+  toeflMin              Int?
+  deadlineFall          String?
+  deadlineSpring        String?
+  requiredDocumentsJson String
+  scoreDataNote         String?
+  sourceUrl             String
+  lastVerifiedAt        String
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+
+  @@index([field])
+  @@index([grePolicy])
+  @@index([universityId])
+}
+
+model LoanProvider {
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  name                 String
+  category             String
+  schemeName           String
+  currency             String
+  interestRateMinPct   Float
+  interestRateMaxPct   Float?
+  rateType             String
+  collateralRequired   String
+  maxUnsecuredNote     String
+  maxLoanNote          String
+  processingFeeNote    String
+  moratoriumNote       String
+  repaymentTermNote    String
+  cosignerRequired     String
+  countriesCovered     String
+  eligibilitySummary   String
+  documentsJson        String
+  specialNotes         String?
+  sourceUrl            String
+  lastVerifiedAt       String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([category])
+  @@index([collateralRequired])
+}
+
+model SubjectTest {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  status          String
+  discontinuedAt  String?
+  format          String
+  durationText    String?
+  questionsText   String?
+  scoreScale      String
+  feeUsd          Int?
+  testingWindows  String?
+  topicsJson      String
+  notes           String
+  sourceUrl       String
+  lastVerifiedAt  String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

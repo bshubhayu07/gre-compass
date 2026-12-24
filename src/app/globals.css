@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * GRE Compass — "Warm Study Desk" Design Tokens
+ * Inspired by Figma's color blocks, Clay's warm tactile roundedness,
+ * and Notion's calm readable structure. See DESIGN.md for full spec.
+ */
+
+:root {
+  /* Warm Paper Neutrals */
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --surface-warm: #f4efe5;
+  --surface-deep: #ebe3d3;
+  --border: #e6dfd1;
+  --border-strong: #cfc4b0;
+  --ink: #1f1d1a;
+  --ink-muted: #5b564d;
+  --primary: #1f1d1a;
+  --primary-hover: #38342e;
+  --on-primary: #fbf7f0;
+
+  /* Pillar 1: Learn about the GRE & Safe Matches (Forest Mint) */
+  --mint-solid: #1b7a57;
+  --mint-ink: #12563d;
+  --mint-tint: #def3e8;
+  --mint-block: #cfead9;
+  --mint-border: #aad8be;
+
+  /* Pillar 2: Universities & Target Matches (Cerulean Sky) */
+  --sky-solid: #1f62b5;
+  --sky-ink: #154582;
+  --sky-tint: #dfecfc;
+  --sky-block: #cde2fa;
+  --sky-border: #a5c9f2;
+
+  /* Pillar 3: Loans & Funding (Marigold Amber) */
+  --marigold-solid: #b86b00;
+  --marigold-ink: #7c4600;
+  --marigold-tint: #fef0ce;
+  --marigold-block: #fce3a2;
+  --marigold-border: #e8c775;
+
+  /* Status: Ambitious & Required (Terracotta Coral) */
+  --coral-solid: #c4422e;
+  --coral-ink: #8f291a;
+  --coral-tint: #fde5df;
+  --coral-block: #fbd3c9;
+  --coral-border: #eeb1a2;
+
+  /* Editorial: Trust, Privacy & International Lenders (Soft Iris) */
+  --iris-solid: #5b4b9e;
+  --iris-ink: #3f3275;
+  --iris-tint: #ece8fa;
+  --iris-block: #dfd8f7;
+  --iris-border: #c5b9ea;
+
+  /* Warm Layered Shadows */
+  --shadow-soft:
+    0 1px 2px rgba(31, 29, 26, 0.04), 0 10px 26px -12px rgba(31, 29, 26, 0.09);
+  --shadow-hover:
+    0 3px 6px rgba(31, 29, 26, 0.06), 0 20px 38px -14px rgba(31, 29, 26, 0.14);
+}
+
+.dark {
+  /* Warm Night Desk Neutrals (NOT cold inverted slate) */
+  --bg: #171513;
+  --surface: #211e1b;
+  --surface-warm: #2b2723;
+  --surface-deep: #342f2a;
+  --border: #3d3731;
+  --border-strong: #544b42;
+  --ink: #f5f0e8;
+  --ink-muted: #c4bbae;
+  --primary: #f5f0e8;
+  --primary-hover: #e5dccd;
+  --on-primary: #171513;
+
+  --mint-solid: #48be90;
+  --mint-ink: #9be7c7;
+  --mint-tint: #183127;
+  --mint-block: #1b382c;
+  --mint-border: #2a5946;
+
+  --sky-solid: #69a5f5;
+  --sky-ink: #b2d3fc;
+  --sky-tint: #172b42;
+  --sky-block: #1c334e;
+  --sky-border: #2b4d75;
+
+  --marigold-solid: #f0b13b;
+  --marigold-ink: #fbd887;
+  --marigold-tint: #362811;
+  --marigold-block: #3e2f14;
+  --marigold-border: #634b21;
+
+  --coral-solid: #ee7d6b;
+  --coral-ink: #fabab0;
+  --coral-tint: #3a1f1b;
+  --coral-block: #422420;
+  --coral-border: #693832;
+
+  --iris-solid: #a493ec;
+  --iris-ink: #d4cbfa;
+  --iris-tint: #292341;
+  --iris-block: #31294d;
+  --iris-border: #4a3f75;
+
+  --shadow-soft:
+    inset 0 1px 0 rgba(255, 248, 235, 0.05), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  --shadow-hover:
+    inset 0 1px 0 rgba(255, 248, 235, 0.09), 0 22px 40px -14px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque Variable", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --color-desk-bg: var(--bg);
+  --color-desk-surface: var(--surface);
+  --color-desk-warm: var(--surface-warm);
+  --color-desk-border: var(--border);
+  --color-desk-ink: var(--ink);
+  --color-desk-muted: var(--ink-muted);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family:
+    "Plus Jakarta Sans Variable",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family:
+    "Bricolage Grotesque Variable",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Tactile focus ring for WCAG AA keyboard navigation */
+:focus-visible {
+  outline: 2.5px solid var(--sky-solid);
+  outline-offset: 2px;
+}
+
+/* Base card primitives using Warm Study Desk tokens */
+.surface-card {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-bento {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-muted {
+  background-color: var(--surface-warm);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Subtle paper-dot desk backdrop for hero only */
+.desk-paper-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 7%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

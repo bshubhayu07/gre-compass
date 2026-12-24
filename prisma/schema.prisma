@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Note: Constrained fields (country, tier, grePolicy, lenderType, status)
+// are modeled as String values validated strictly by Zod so this schema stays
+// 100% portable between SQLite (local/CI) and PostgreSQL (production).
+
+model University {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  name                String
+  shortName           String
+  city                String
+  country             String
+  tier                String // "SELECTIVE" | "STRONG" | "ACCESSIBLE"
+  isPublic            Boolean   @default(true)
+  rankingSource       String
+  rankingDisplay      String // e.g. "QS World 2026: #1" or "Not available"
+  acceptanceRatePct   Float? // null => displayed as "Not available"
+  internationalNote   String?
+  websiteUrl          String
+  sourceUrl           String
+  lastVerifiedAt      String // ISO date YYYY-MM-DD
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  programs            Program[]
+
+  @@index([country])
+  @@index([tier])
+}
+
+model Program {
+  id                    String     @id @default(cuid())
+  slug                  String     @unique
+  universityId          String
+  university            University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  field                 String // e.g. "Computer Science", "Data Science", ...
+  degreeName            String // e.g. "MS in Computer Science"
+  durationMonths        Int
+  intakeFall            Boolean    @default(true)
+  intakeSpring          Boolean    @default(false)
+  grePolicy             String // "REQUIRED" | "STRONGLY_RECOMMENDED" | "OPTIONAL" | "NOT_ACCEPTED"
+  grePolicyNote         String?
+  greQuantLow           Int? // 130-170 or null ("Not available")
+  greQuantHigh          Int?
+  greVerbalLow          Int? // 130-170 or null ("Not available")
+  greVerbalHigh         Int?
+  greAwaMin             Float? // 0.0-6.0 or null ("Not available")
+  gpaMin4               Float? // 0.0-4.0 or null ("Not available")
+  tuitionAmount         Int? // annual or total depending on tuitionPeriod; null => "Not available"
+  tuitionCurrency       String // "USD" | "CAD" | "GBP" | "EUR" | "AUD"
+  tuitionPeriod         String // "YEAR" | "PROGRAM"
+  tuitionUsdApprox      Int? // converted approximate annual/total USD for budget filter; null if unavailable
+  livingCostUsdApprox   Int? // approximate annual living cost in USD
+  ieltsMin              Float? // null => "Not available"
+  toeflMin              Int? // null => "Not available"
+  deadlineFall          String? // e.g. "Dec 15" or "Rolling" or null
+  deadlineSpring        String?
+  requiredDocumentsJson String // JSON string array of required docs
+  scoreDataNote         String? // explains whether ranges are published or "Not available"
+  sourceUrl             String
+  lastVerifiedAt        String // ISO date YYYY-MM-DD
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+
+  @@index([field])
+  @@index([grePolicy])
+  @@index([universityId])
+}
+
+model LoanProvider {
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  name                 String
+  category             String // "PUBLIC_INDIA" | "PRIVATE_INDIA" | "INTERNATIONAL"
+  schemeName           String
+  currency             String // "INR" | "USD" | "GBP" | "CAD"
+  interestRateMinPct   Float
+  interestRateMaxPct   Float? // null when lender states "starting from X%" with no published ceiling
+  rateType             String // "FLOATING" | "FIXED" | "HYBRID"
+  collateralRequired   String // "SECURED_ONLY" | "BOTH" | "NO_COLLATERAL"
+  maxUnsecuredNote     String
+  maxLoanNote          String
+  processingFeeNote    String
+  moratoriumNote       String
+  repaymentTermNote    String
+  cosignerRequired     String // "YES" | "NO" | "DEPENDS"
+  countriesCovered     String // Comma-separated summary
+  eligibilitySummary   String
+  documentsJson        String // JSON string array
+  specialNotes         String?
+  sourceUrl            String
+  lastVerifiedAt       String // ISO date YYYY-MM-DD
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([category])
+  @@index([collateralRequired])
+}
+
+model SubjectTest {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  status          String // "OFFERED" | "DISCONTINUED"
+  discontinuedAt  String? // e.g. "After April 2023"
+  format          String
+  durationText    String?
+  questionsText   String?
+  scoreScale      String
+  feeUsd          Int?
+  testingWindows  String?
+  topicsJson      String // JSON string array
+  notes           String
+  sourceUrl       String
+  lastVerifiedAt  String // ISO date YYYY-MM-DD
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

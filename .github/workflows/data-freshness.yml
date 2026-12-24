@@ -1,0 +1,50 @@
+name: Weekly Data Freshness Check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Every Monday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run dataset validator & link checker
+        id: check
+        run: |
+          npm run data:validate
+          npx tsx scripts/check-links.ts > freshness-report.md
+          cat freshness-report.md
+
+      - name: Open GitHub Issue report if stale or broken links found
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const report = fs.readFileSync("freshness-report.md", "utf8");
+            const hasStale = !report.includes("Stale records (>90 days): 0");
+            const hasBroken = !report.includes("Broken / Unreachable Links (0)");
+            if (hasStale || hasBroken) {
+              const date = new Date().toISOString().slice(0, 10);
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: `[Data Freshness] Review needed (${date})`,
+                body: report + "\n\n_Note: This workflow never silently overwrites live data._",
+                labels: ["data-update"],
+              });
+            }

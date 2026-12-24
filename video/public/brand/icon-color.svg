@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="GRE Compass icon">
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#1F1D1A"/>
+  <path d="M32 11.5 L48.5 30 Q32 38.5 15.5 30 Z" fill="#69A5F5"/>
+  <circle cx="32" cy="26.5" r="3.9" fill="#1F1D1A"/>
+  <path d="M15.5 36.2 Q24 41.2 32 45 Q40 41.2 48.5 36.2 L48.5 42.8 Q40 47.8 32 51.8 Q24 47.8 15.5 42.8 Z" fill="#48BE90"/>
+</svg>
