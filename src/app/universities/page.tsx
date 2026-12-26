@@ -4,14 +4,16 @@ import { ArrowRight } from "lucide-react";
 import { getProgramCandidates } from "@/lib/queries";
 import { ProgramExplorerClient } from "@/components/ProgramExplorerClient";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/universities",
   title: "University & Program Directory",
   description:
     "Browse verified graduate programs across USA, Canada, UK, Germany, Australia, and Ireland with GRE policies, indicative tuition, and official links.",
-};
+});
 
 export default async function UniversitiesPage() {
   const programs = await getProgramCandidates();

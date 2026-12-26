@@ -8,6 +8,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     /\/$/,
     "",
   );
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+  const rootUrl =
+    basePath && !siteUrl.endsWith(basePath) ? `${siteUrl}${basePath}` : siteUrl;
   const now = new Date();
 
   const staticRoutes = [
@@ -27,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/credits",
     "/brand",
   ].map((path) => ({
-    url: `${siteUrl}${path}`,
+    url: `${rootUrl}${path}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.8,
@@ -39,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       select: { slug: true, lastVerifiedAt: true },
     });
     programRoutes = programs.map((p) => ({
-      url: `${siteUrl}/programs/${p.slug}`,
+      url: `${rootUrl}/programs/${p.slug}`,
       lastModified: new Date(`${p.lastVerifiedAt}T00:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.6,

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getProgramCandidates } from "@/lib/queries";
 import { checkRateLimit, getClientIp, rateLimitHeaders } from "@/lib/security";
-import { COUNTRIES, GRE_POLICIES } from "@/lib/validation";
+import { COUNTRIES, GRE_POLICIES } from "@/lib/constants";
 
 const querySchema = z.object({
   country: z.enum(COUNTRIES).optional(),
@@ -47,31 +47,40 @@ export async function GET(request: NextRequest) {
   }
 
   const { country, field, grePolicy, q, slugs } = parsed.data;
-  const slugList = slugs
-    ? slugs
-        .split(",")
-        .map((s) => s.trim())
-        .filter((s) => /^[a-z0-9-]+$/.test(s))
-        .slice(0, 10)
+  const slugSet = slugs
+    ? new Set(
+        slugs
+          .split(",")
+          .map((s) => s.trim())
+          .filter((s) => /^[a-z0-9-]+$/.test(s))
+          .slice(0, 10),
+      )
     : null;
+  const fieldNeedle = field ? field.toLowerCase() : null;
+  const searchNeedle = q ? q.toLowerCase() : null;
 
   const all = await getProgramCandidates();
   const filtered = all.filter((p) => {
-    if (slugList && slugList.length > 0 && !slugList.includes(p.slug)) return false;
+    if (slugSet && slugSet.size > 0 && !slugSet.has(p.slug)) return false;
     if (country && p.university.country !== country) return false;
-    if (field && p.field.toLowerCase() !== field.toLowerCase()) return false;
+    if (fieldNeedle && p.field.toLowerCase() !== fieldNeedle) return false;
     if (grePolicy && p.grePolicy !== grePolicy) return false;
-    if (q) {
-      const needle = q.toLowerCase();
+    if (searchNeedle) {
       const hay =
         `${p.university.name} ${p.university.shortName} ${p.university.city} ${p.university.country} ${p.degreeName} ${p.field}`.toLowerCase();
-      if (!hay.includes(needle)) return false;
+      if (!hay.includes(searchNeedle)) return false;
     }
     return true;
   });
 
   return NextResponse.json(
     { count: filtered.length, programs: filtered },
-    { status: 200, headers: rateLimitHeaders(rl) },
+    {
+      status: 200,
+      headers: {
+        ...rateLimitHeaders(rl),
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    },
   );
 }

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { RoadmapClient } from "@/components/RoadmapClient";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/roadmap",
   title: "12-Month Application Roadmap",
   description:
     "Step-by-step timeline from 12 months before intake to your student visa: GRE, IELTS/TOEFL, shortlisting, SOP/LORs, applications, loans, and downloadable reminders.",
-};
+});
 
 export default function RoadmapPage() {
   return (

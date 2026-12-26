@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Lock, ShieldCheck } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/privacy",
   title: "Privacy Policy (Plain Language)",
   description:
     "GRE Compass collects no accounts, tracks no users, and never stores or logs your GRE scores, grades, or financial figures on any server.",
-};
+});
 
 export default function PrivacyPage() {
   return (

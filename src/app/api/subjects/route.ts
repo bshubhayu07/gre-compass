@@ -1,11 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
-import {
-  checkRateLimit,
-  getClientIp,
-  rateLimitHeaders,
-  safeJsonParseArray,
-} from "@/lib/security";
+import { getSubjectTests } from "@/lib/queries";
+import { checkRateLimit, getClientIp, rateLimitHeaders } from "@/lib/security";
 
 export async function GET(request: NextRequest) {
   const rl = checkRateLimit(`subjects:${getClientIp(request)}`, {
@@ -19,17 +14,16 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const rows = await prisma.subjectTest.findMany({
-    orderBy: [{ status: "desc" }, { name: "asc" }],
-  });
-
-  const tests = rows.map((r) => ({
-    ...r,
-    topics: safeJsonParseArray(r.topicsJson),
-  }));
+  const tests = await getSubjectTests();
 
   return NextResponse.json(
     { count: tests.length, subjectTests: tests },
-    { status: 200, headers: rateLimitHeaders(rl) },
+    {
+      status: 200,
+      headers: {
+        ...rateLimitHeaders(rl),
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    },
   );
 }

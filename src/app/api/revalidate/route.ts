@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import crypto from "crypto";
 import { checkRateLimit, getClientIp, rateLimitHeaders } from "@/lib/security";
 import { revalidateRequestSchema } from "@/lib/validation";
@@ -7,10 +7,9 @@ import { revalidateRequestSchema } from "@/lib/validation";
 const DEFAULT_PATHS = ["/", "/subjects", "/universities", "/loans", "/recommender"];
 
 function safeCompare(a: string, b: string): boolean {
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
+  const hashA = crypto.createHash("sha256").update(a).digest();
+  const hashB = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
 }
 
 export async function POST(request: NextRequest) {
@@ -56,6 +55,7 @@ export async function POST(request: NextRequest) {
   }
 
   const paths = parsed.data.paths ?? DEFAULT_PATHS;
+  revalidateTag("catalog", "max");
   for (const p of paths) {
     revalidatePath(p);
   }

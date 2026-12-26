@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Award, ExternalLink } from "lucide-react";
 import { SCHOLARSHIP_CATEGORIES, SCHOLARSHIP_TIPS } from "@/data/scholarships";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/scholarships",
   title: "Scholarships & Assistantships Overview",
   description:
     "General guidance on merit scholarships, RA/TA/GA assistantships, major country fellowships, and Indian educational trusts for graduate study abroad.",
-};
+});
 
 export default function ScholarshipsPage() {
   return (

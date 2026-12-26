@@ -1,15 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import type { GlossaryItem } from "@/data/gre-guide";
 
 export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [category, setCategory] = useState<"ALL" | GlossaryItem["category"]>("ALL");
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return items.filter((item) => {
       if (category !== "ALL" && item.category !== category) return false;
       if (!q) return true;
@@ -17,7 +18,7 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
         item.term.toLowerCase().includes(q) || item.definition.toLowerCase().includes(q)
       );
     });
-  }, [items, query, category]);
+  }, [items, deferredQuery, category]);
 
   return (
     <div className="space-y-4">
@@ -36,7 +37,7 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search terms (e.g. moratorium, ScoreSelect, I-20)..."
-            className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
           />
         </div>
 

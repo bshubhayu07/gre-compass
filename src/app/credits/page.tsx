@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
-import { prisma } from "@/lib/db";
+import { getCreditsData } from "@/lib/queries";
+import { buildPageMetadata } from "@/lib/seo";
 import { formatReadableDate } from "@/lib/format";
 import { GRE_GENERAL_OVERVIEW } from "@/data/gre-guide";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/credits",
   title: "Data Sources & Credits",
   description:
     "Official ETS, university admissions, and education loan lender sources used in GRE Compass with last-verified dates.",
-};
+});
 
 export default async function CreditsPage() {
-  const [universities, loans, subjects] = await Promise.all([
-    prisma.university.findMany({ orderBy: [{ country: "asc" }, { name: "asc" }] }),
-    prisma.loanProvider.findMany({ orderBy: [{ category: "asc" }, { name: "asc" }] }),
-    prisma.subjectTest.findMany({ orderBy: [{ status: "desc" }, { name: "asc" }] }),
-  ]);
+  const { universities, loans, subjects } = await getCreditsData();
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">

@@ -3,14 +3,16 @@ import type { Metadata } from "next";
 import { getProgramCandidates } from "@/lib/queries";
 import { CompareClient } from "@/components/CompareClient";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/compare",
   title: "Side-by-Side University Comparison",
   description:
     "Compare 2 to 4 graduate programs side by side: tuition, ranking source, GRE policy, deadlines, required documents, and shareable links.",
-};
+});
 
 export default async function ComparePage() {
   const programs = await getProgramCandidates();

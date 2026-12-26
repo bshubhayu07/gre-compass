@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { Calendar, Download, Printer } from "lucide-react";
+import { downloadTextFile } from "@/lib/browser-storage";
 import {
   buildStudyPlanIcs,
   generateStudyPlan,
@@ -112,14 +113,11 @@ export function StudyPlanClient() {
   );
 
   const downloadIcs = () => {
-    const ics = buildStudyPlanIcs(plan);
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `gre-compass-${prefs.weeks}-week-plan.ics`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadTextFile(
+      buildStudyPlanIcs(plan),
+      `gre-compass-${prefs.weeks}-week-plan.ics`,
+      "text/calendar;charset=utf-8",
+    );
   };
 
   const downloadTxt = () => {
@@ -138,22 +136,20 @@ export function StudyPlanClient() {
         "",
       ]),
     ];
-    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `gre-compass-${prefs.weeks}-week-plan.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadTextFile(
+      lines.join("\n"),
+      `gre-compass-${prefs.weeks}-week-plan.txt`,
+      "text/plain;charset=utf-8",
+    );
   };
 
   return (
     <div className="space-y-8">
       <div className="surface-card no-print grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div>
-          <label className="text-sm font-semibold text-slate-900 dark:text-white">
+        <fieldset>
+          <legend className="text-sm font-semibold text-slate-900 dark:text-white">
             Plan length
-          </label>
+          </legend>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {([4, 8, 12] as const).map((w) => (
               <button
@@ -171,7 +167,7 @@ export function StudyPlanClient() {
               </button>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         <div>
           <label

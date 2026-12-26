@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   ArrowUpRight,
   CalendarCheck2,
@@ -16,8 +18,8 @@ import {
   AnimatedCounter,
   DeskLiftCard,
   HeroReveal,
-  PillarBadge,
 } from "@/components/ui/DeskPrimitives";
+import { PillarBadge } from "@/components/ui/PillarBadge";
 import {
   HeroDeskIllustration,
   LearnDoodle,
@@ -26,6 +28,12 @@ import {
 } from "@/components/ui/DeskIllustrations";
 
 export const revalidate = 86400;
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/",
+  description:
+    "A free, privacy-first guide built primarily for students from India: understand the GRE, build a study plan, explore 42 universities across 6 countries, and calculate education loan EMIs.",
+});
 
 export default async function HomePage() {
   const stats = await getSiteStats();

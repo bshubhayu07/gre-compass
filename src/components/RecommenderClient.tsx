@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -12,7 +12,13 @@ import {
   Lock,
   Share2,
 } from "lucide-react";
-import { COUNTRIES, FIELDS_OF_STUDY, type RecommendRequestInput } from "@/lib/validation";
+import {
+  COUNTRIES,
+  FIELDS_OF_STUDY,
+  type Country,
+  type RecommendRequestInput,
+} from "@/lib/constants";
+import { decodeShareJson, encodeShareJson, useShortlist } from "@/lib/browser-storage";
 import { convertGpa, type GpaScale } from "@/lib/gpa";
 import {
   recommendPrograms,
@@ -24,7 +30,6 @@ import { formatGrePolicyLabel, formatMoney } from "@/lib/format";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { ScoreRangeBar } from "@/components/Charts";
 
-const SHORTLIST_KEY = "gre-compass-shortlist";
 const TOTAL_STEPS = 5;
 
 const DEFAULT_FORM: RecommendRequestInput = {
@@ -44,45 +49,36 @@ const DEFAULT_FORM: RecommendRequestInput = {
   englishScore: null,
 };
 
-function encodeShareState(input: RecommendRequestInput): string {
-  const json = JSON.stringify(input);
-  return btoa(unescape(encodeURIComponent(json)));
-}
+const VALID_COUNTRIES = new Set<string>(COUNTRIES);
+const VALID_SCALES = new Set<string>(["PERCENTAGE", "CGPA_10", "GPA_4"]);
+const VALID_INTAKES = new Set<string>(["FALL", "SPRING", "EITHER"]);
 
 function decodeShareState(encoded: string): RecommendRequestInput | null {
   try {
-    const json = decodeURIComponent(escape(atob(encoded)));
-    const parsed = JSON.parse(json) as Partial<RecommendRequestInput>;
-    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.countries)) {
-      return null;
-    }
+    const raw = decodeShareJson(encoded);
+    if (!raw || typeof raw !== "object") return null;
+    const p = raw as Partial<RecommendRequestInput>;
+    if (!Array.isArray(p.countries)) return null;
+    const safeCountries = p.countries.filter(
+      (c): c is Country => typeof c === "string" && VALID_COUNTRIES.has(c),
+    );
+    if (safeCountries.length === 0) return null;
     return {
       ...DEFAULT_FORM,
-      ...parsed,
+      ...p,
+      countries: safeCountries.slice(0, 6),
+      gpaScale:
+        typeof p.gpaScale === "string" && VALID_SCALES.has(p.gpaScale)
+          ? p.gpaScale
+          : DEFAULT_FORM.gpaScale,
+      intake:
+        typeof p.intake === "string" && VALID_INTAKES.has(p.intake)
+          ? p.intake
+          : DEFAULT_FORM.intake,
     };
   } catch {
     return null;
   }
-}
-
-const SHORTLIST_EVENT = "gre-compass-shortlist-change";
-
-function readShortlistSnapshot(): string {
-  if (typeof window === "undefined") return "[]";
-  try {
-    return window.localStorage.getItem(SHORTLIST_KEY) ?? "[]";
-  } catch {
-    return "[]";
-  }
-}
-
-function subscribeShortlist(cb: () => void) {
-  window.addEventListener("storage", cb);
-  window.addEventListener(SHORTLIST_EVENT, cb);
-  return () => {
-    window.removeEventListener("storage", cb);
-    window.removeEventListener(SHORTLIST_EVENT, cb);
-  };
 }
 
 export function RecommenderClient({
@@ -96,22 +92,15 @@ export function RecommenderClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const rawShortlist = useSyncExternalStore(
-    subscribeShortlist,
-    readShortlistSnapshot,
-    () => "[]",
-  );
-  const shortlist = useMemo<string[]>(() => {
-    try {
-      const arr = JSON.parse(rawShortlist);
-      return Array.isArray(arr)
-        ? arr.filter((x): x is string => typeof x === "string").slice(0, 12)
-        : [];
-    } catch {
-      return [];
-    }
-  }, [rawShortlist]);
+  const { shortlist, toggleShortlist } = useShortlist();
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const liveConversion = useMemo(() => {
     try {
@@ -188,19 +177,7 @@ export function RecommenderClient({
     };
   }, [staticPrograms]);
 
-  const toggleShortlist = (slug: string) => {
-    const next = shortlist.includes(slug)
-      ? shortlist.filter((s) => s !== slug)
-      : [...shortlist, slug].slice(0, 12);
-    try {
-      window.localStorage.setItem(SHORTLIST_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-    window.dispatchEvent(new Event(SHORTLIST_EVENT));
-  };
-
-  const toggleCountry = (country: (typeof COUNTRIES)[number]) => {
+  const toggleCountry = (country: Country) => {
     setForm((prev) => {
       const exists = prev.countries.includes(country);
       if (exists && prev.countries.length === 1) return prev;
@@ -214,19 +191,18 @@ export function RecommenderClient({
   };
 
   const handleCopyShareLink = async () => {
-    const encoded = encodeShareState(form);
+    const encoded = encodeShareJson(form);
     const base = window.location.pathname.replace(/\/$/, "");
     const shareUrl = `${window.location.origin}${base}#state=${encoded}`;
     window.history.replaceState(null, "", `#state=${encoded}`);
     try {
       await navigator.clipboard.writeText(shareUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
     } catch {
       // Fallback if clipboard denied
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
     }
+    setCopied(true);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
   };
 
   const compareHref =

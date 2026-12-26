@@ -190,6 +190,20 @@ h3,
   background-size: 26px 26px;
 }
 
+/* Instant-readable hero reveal (keeps opacity: 1 for immediate LCP paint) */
+@keyframes hero-settle {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-reveal {
+  animation: hero-settle 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

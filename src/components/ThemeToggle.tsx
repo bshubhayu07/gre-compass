@@ -78,7 +78,7 @@ export function ThemeToggle() {
         borderColor: "var(--border)",
         color: "var(--ink)",
       }}
-      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-[1.5px] transition hover:scale-105 active:scale-95"
+      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] transition hover:scale-105 active:scale-95"
     >
       {pref === "system" && <Monitor className="h-4 w-4" aria-hidden="true" />}
       {pref === "light" && <Sun className="h-4 w-4" aria-hidden="true" />}

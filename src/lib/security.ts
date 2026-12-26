@@ -14,20 +14,30 @@ export function isSafeHttpsUrl(rawUrl: string): boolean {
   try {
     const url = new URL(rawUrl);
     if (url.protocol !== "https:") return false;
-    const host = url.hostname.toLowerCase();
+    const host = url.hostname.toLowerCase().replace(/\.$/, "");
+    const bareHost =
+      host.startsWith("[") && host.endsWith("]") ? host.slice(1, -1) : host;
 
     if (
       host === "localhost" ||
       host.endsWith(".local") ||
       host.endsWith(".internal") ||
-      host === "::1" ||
-      host === "[::1]"
+      bareHost === "::1" ||
+      bareHost === "::" ||
+      bareHost.startsWith("fe80:") ||
+      bareHost.startsWith("fc") ||
+      bareHost.startsWith("fd") ||
+      bareHost.startsWith("::ffff:127.") ||
+      bareHost.startsWith("::ffff:10.") ||
+      bareHost.startsWith("::ffff:192.168.") ||
+      bareHost.startsWith("::ffff:169.254.") ||
+      bareHost.startsWith("::ffff:0.")
     ) {
       return false;
     }
 
     // Reject IPv4 private / loopback / link-local ranges
-    const ipv4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+    const ipv4 = bareHost.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
     if (ipv4) {
       const a = Number(ipv4[1]);
       const b = Number(ipv4[2]);
@@ -87,8 +97,19 @@ export function getClientIp(request: NextRequest | Request): string {
   return "127.0.0.1";
 }
 
+function pruneTimestampsInPlace(timestamps: number[], windowStart: number): void {
+  let dropCount = 0;
+  while (dropCount < timestamps.length && (timestamps[dropCount] ?? 0) <= windowStart) {
+    dropCount++;
+  }
+  if (dropCount > 0) {
+    timestamps.splice(0, dropCount);
+  }
+}
+
 /**
  * Bounded in-memory sliding-window rate limiter per client key.
+ * Uses ordered in-place pruning (amortized O(1)) and strict FIFO cap eviction.
  * For multi-region production clusters, swap the backing store for Upstash Redis.
  */
 export function checkRateLimit(
@@ -100,21 +121,31 @@ export function checkRateLimit(
   const now = Date.now();
   const windowStart = now - windowMs;
 
-  if (rateBuckets.size > MAX_TRACKED_KEYS) {
-    // Evict expired or oldest entries to keep memory bounded
+  if (rateBuckets.size >= MAX_TRACKED_KEYS && !rateBuckets.has(key)) {
+    const targetSize = Math.floor(MAX_TRACKED_KEYS * 0.8);
+    // Pass 1: drop expired buckets
     for (const [k, v] of rateBuckets.entries()) {
-      const fresh = v.timestamps.filter((ts) => ts > windowStart);
-      if (fresh.length === 0) {
+      pruneTimestampsInPlace(v.timestamps, windowStart);
+      if (v.timestamps.length === 0) {
         rateBuckets.delete(k);
-      } else {
-        v.timestamps = fresh;
       }
-      if (rateBuckets.size <= MAX_TRACKED_KEYS * 0.8) break;
+      if (rateBuckets.size <= targetSize) break;
+    }
+    // Pass 2: if still at cap under heavy burst, evict oldest entries strictly
+    if (rateBuckets.size >= MAX_TRACKED_KEYS) {
+      for (const k of rateBuckets.keys()) {
+        rateBuckets.delete(k);
+        if (rateBuckets.size <= targetSize) break;
+      }
     }
   }
 
-  const entry = rateBuckets.get(key) ?? { timestamps: [] };
-  entry.timestamps = entry.timestamps.filter((ts) => ts > windowStart);
+  let entry = rateBuckets.get(key);
+  if (!entry) {
+    entry = { timestamps: [] };
+  } else {
+    pruneTimestampsInPlace(entry.timestamps, windowStart);
+  }
 
   if (entry.timestamps.length >= limit) {
     const oldest = entry.timestamps[0] ?? now;
@@ -131,6 +162,8 @@ export function checkRateLimit(
   }
 
   entry.timestamps.push(now);
+  // Delete + re-insert keeps active keys at the back of Map insertion order (FIFO/LRU eviction)
+  rateBuckets.delete(key);
   rateBuckets.set(key, entry);
 
   const resetAtMs = (entry.timestamps[0] ?? now) + windowMs;

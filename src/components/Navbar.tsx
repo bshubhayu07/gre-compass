@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BrandIcon } from "@/components/BrandLogo";
@@ -109,7 +109,7 @@ export function Navbar() {
               borderColor: "var(--border)",
               color: "var(--ink)",
             }}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-[1.5px] lg:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -118,7 +118,7 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.nav
+          <m.nav
             id="mobile-nav"
             aria-label="Mobile navigation"
             initial={{ opacity: 0, height: 0 }}
@@ -174,7 +174,7 @@ export function Navbar() {
                 </Link>
               </div>
             </div>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
     </header>

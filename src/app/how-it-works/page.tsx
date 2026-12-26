@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/how-it-works",
   title: "How Recommendations Work",
   description:
     "Transparent explanation of the GPA conversion formulas, GRE policy handling, and Ambitious/Target/Safe rules powering the GRE Compass recommender.",
-};
+});
 
 export default function HowItWorksPage() {
   return (
@@ -83,10 +85,18 @@ export default function HowItWorksPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700">
               <tr>
-                <th className="py-2 pr-4">University Tier</th>
-                <th className="py-2 pr-4">Ambitious</th>
-                <th className="py-2 pr-4">Target</th>
-                <th className="py-2">Safe</th>
+                <th scope="col" className="py-2 pr-4">
+                  University Tier
+                </th>
+                <th scope="col" className="py-2 pr-4">
+                  Ambitious
+                </th>
+                <th scope="col" className="py-2 pr-4">
+                  Target
+                </th>
+                <th scope="col" className="py-2">
+                  Safe
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 text-slate-600 dark:divide-slate-800 dark:text-slate-300">

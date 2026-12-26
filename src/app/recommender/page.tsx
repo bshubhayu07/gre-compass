@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RecommenderClient } from "@/components/RecommenderClient";
 import { getProgramCandidates } from "@/lib/queries";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/recommender",
   title: "University Recommender Wizard",
   description:
     "Step-by-step university recommender with GPA/CGPA/percentage converter, transparent Ambitious/Target/Safe grouping, GRE-optional flags, and privacy-first shareable links.",
-};
+});
 
 export default async function RecommenderPage() {
   const staticPrograms =

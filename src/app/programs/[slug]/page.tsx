@@ -7,6 +7,7 @@ import { formatGrePolicyLabel, formatMoney, formatTierLabel } from "@/lib/format
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { ScoreRangeBar } from "@/components/Charts";
+import { buildPageMetadata, getCanonicalUrl } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -23,10 +24,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const program = await getProgramBySlug(slug);
   if (!program) return { title: "Program Not Found" };
-  return {
+  return buildPageMetadata({
+    path: `/programs/${program.slug}`,
     title: `${program.degreeName} — ${program.university.name}`,
     description: `GRE policy, tuition estimate, GPA guidelines, deadlines, and official source for ${program.degreeName} at ${program.university.name}.`,
-  };
+  });
 }
 
 export default async function ProgramDetailPage({
@@ -38,8 +40,64 @@ export default async function ProgramDetailPage({
   const program = await getProgramBySlug(slug);
   if (!program) notFound();
 
+  const programUrl = getCanonicalUrl(`/programs/${program.slug}`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOccupationalProgram",
+        name: `${program.degreeName} — ${program.university.name}`,
+        educationalProgramMode: "Full-time",
+        timeToComplete: `P${program.durationMonths}M`,
+        url: programUrl,
+        provider: {
+          "@type": "CollegeOrUniversity",
+          name: program.university.name,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: program.university.city,
+            addressCountry: program.university.country,
+          },
+        },
+        ...(program.tuitionAmount !== null
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: program.tuitionAmount,
+                priceCurrency: program.tuitionCurrency,
+              },
+            }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: getCanonicalUrl("/") },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Universities",
+            item: getCanonicalUrl("/universities"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: `${program.university.shortName} — ${program.degreeName}`,
+            item: programUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Link
         href="/universities"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:underline dark:text-teal-400"

@@ -12,7 +12,7 @@ import { formatInrCompact, formatLenderCategory, formatMoney } from "@/lib/forma
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { CostBreakdownBar, RepaymentChart } from "@/components/Charts";
 import { Tooltip } from "@/components/Tooltip";
-import { PillarBadge, type PillarTone } from "@/components/ui/DeskPrimitives";
+import { PillarBadge, type PillarTone } from "@/components/ui/PillarBadge";
 
 export interface LoanProviderView {
   id: string;

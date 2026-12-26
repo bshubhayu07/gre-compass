@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { HelpCircle } from "lucide-react";
 
 export function Tooltip({ term, definition }: { term: string; definition: string }) {
   const [open, setOpen] = useState(false);
+  const tooltipId = useId();
 
   return (
     <span className="relative inline-flex items-center gap-1">
@@ -20,15 +21,20 @@ export function Tooltip({ term, definition }: { term: string; definition: string
         type="button"
         onClick={() => setOpen((v) => !v)}
         onBlur={() => setOpen(false)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
         aria-expanded={open}
+        aria-describedby={open ? tooltipId : undefined}
         aria-label={term ? `Explain ${term}` : "More information"}
         style={{ color: "var(--ink-muted)" }}
-        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition hover:scale-110"
+        className="relative inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition before:absolute before:-inset-2 before:content-[''] hover:scale-110"
       >
         <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
       {open && (
         <span
+          id={tooltipId}
           role="tooltip"
           style={{
             backgroundColor: "var(--primary)",

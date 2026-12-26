@@ -1,45 +1,28 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Check, Plus, Share2, X } from "lucide-react";
 import type { ProgramCandidate } from "@/lib/recommender";
+import { useShortlist } from "@/lib/browser-storage";
 import { formatGrePolicyLabel, formatMoney } from "@/lib/format";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
-
-const SHORTLIST_KEY = "gre-compass-shortlist";
-const SHORTLIST_EVENT = "gre-compass-shortlist-change";
-
-function readShortlistSnapshot(): string {
-  if (typeof window === "undefined") return "[]";
-  try {
-    return window.localStorage.getItem(SHORTLIST_KEY) ?? "[]";
-  } catch {
-    return "[]";
-  }
-}
-
-function subscribeShortlist(cb: () => void) {
-  window.addEventListener("storage", cb);
-  window.addEventListener(SHORTLIST_EVENT, cb);
-  return () => {
-    window.removeEventListener("storage", cb);
-    window.removeEventListener(SHORTLIST_EVENT, cb);
-  };
-}
 
 export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [pickerSlug, setPickerSlug] = useState("");
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const rawShortlist = useSyncExternalStore(
-    subscribeShortlist,
-    readShortlistSnapshot,
-    () => "[]",
-  );
+  const { shortlist } = useShortlist();
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const selectedSlugs = useMemo<string[]>(() => {
     const param = searchParams.get("slugs");
@@ -50,22 +33,12 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
         .filter((s) => programs.some((p) => p.slug === s))
         .slice(0, 4);
     }
-    try {
-      const arr = JSON.parse(rawShortlist);
-      if (Array.isArray(arr)) {
-        const valid = arr
-          .filter((x): x is string => typeof x === "string")
-          .filter((s) => programs.some((p) => p.slug === s))
-          .slice(0, 4);
-        if (valid.length > 0) return valid;
-      }
-    } catch {
-      // ignore
-    }
+    const valid = shortlist.filter((s) => programs.some((p) => p.slug === s)).slice(0, 4);
+    if (valid.length > 0) return valid;
     return ["gatech-ms-computer-science", "tum-msc-informatics", "tcd-msc-cs"].filter(
       (s) => programs.some((p) => p.slug === s),
     );
-  }, [searchParams, programs, rawShortlist]);
+  }, [searchParams, programs, shortlist]);
 
   const syncSlugs = (next: string[]) => {
     const qs =
@@ -104,7 +77,8 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
       // ignore
     }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
   };
 
   const available = programs.filter((p) => !selectedSlugs.includes(p.slug));
@@ -171,11 +145,14 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/60">
-                <th className="w-44 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <th
+                  scope="col"
+                  className="w-44 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                >
                   Criteria
                 </th>
                 {selected.map((p) => (
-                  <th key={p.slug} className="px-4 py-3 align-top">
+                  <th key={p.slug} scope="col" className="px-4 py-3 align-top">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <Link

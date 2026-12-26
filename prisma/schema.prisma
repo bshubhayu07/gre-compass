@@ -33,6 +33,7 @@ model University {
 
   @@index([country])
   @@index([tier])
+  @@index([lastVerifiedAt])
 }
 
 model Program {
@@ -122,4 +123,6 @@ model SubjectTest {
   lastVerifiedAt  String // ISO date YYYY-MM-DD
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  @@index([status])
 }

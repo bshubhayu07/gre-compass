@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Calendar, CheckCircle2, Download, RotateCcw } from "lucide-react";
+import { downloadTextFile } from "@/lib/browser-storage";
 import { ROADMAP_STAGES } from "@/data/roadmap";
 import { escapeIcsText } from "@/lib/study-plan";
 
@@ -78,13 +79,11 @@ export function RoadmapClient() {
         "",
       ]),
     ];
-    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "gre-compass-checklist.md";
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadTextFile(
+      lines.join("\n"),
+      "gre-compass-checklist.md",
+      "text/markdown;charset=utf-8",
+    );
   };
 
   const downloadIcs = () => {
@@ -115,15 +114,11 @@ export function RoadmapClient() {
     }
     lines.push("END:VCALENDAR");
 
-    const blob = new Blob([lines.join("\r\n")], {
-      type: "text/calendar;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "gre-compass-application-deadlines.ics";
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadTextFile(
+      lines.join("\r\n"),
+      "gre-compass-application-deadlines.ics",
+      "text/calendar;charset=utf-8",
+    );
   };
 
   return (

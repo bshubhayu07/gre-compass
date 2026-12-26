@@ -7,12 +7,15 @@ export default function robots(): MetadataRoute.Robots {
     /\/$/,
     "",
   );
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+  const rootUrl =
+    basePath && !siteUrl.endsWith(basePath) ? `${siteUrl}${basePath}` : siteUrl;
   return {
     rules: {
       userAgent: "*",
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: `${rootUrl}/sitemap.xml`,
   };
 }

@@ -38,5 +38,14 @@ export async function GET(
     );
   }
 
-  return NextResponse.json({ program }, { status: 200, headers: rateLimitHeaders(rl) });
+  return NextResponse.json(
+    { program },
+    {
+      status: 200,
+      headers: {
+        ...rateLimitHeaders(rl),
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    },
+  );
 }

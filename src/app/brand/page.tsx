@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Check, Download, X } from "lucide-react";
 import { BrandIcon } from "@/components/BrandLogo";
-import { PillarBadge } from "@/components/ui/DeskPrimitives";
+import { PillarBadge } from "@/components/ui/PillarBadge";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/brand",
   title: "Brand & Logo Guidelines",
   description:
     "GRE Compass logo system (Northbound Compass): downloadable SVG variants, favicons, color codes, clear-space rules, minimum sizes, and usage guidelines.",
-};
+});
 
 const PALETTE = [
   { name: "Espresso Ink", hex: "#1F1D1A", role: "Light-mode icon container & wordmark" },
@@ -75,6 +77,8 @@ export default function BrandPage() {
           <img
             src={`${basePath}/brand/logo-horizontal-color.svg`}
             alt="GRE Compass horizontal logo on light background"
+            width={377}
+            height={72}
             className="h-auto max-h-14 w-auto max-w-full self-start"
           />
           <div className="flex flex-wrap items-center gap-6">
@@ -82,12 +86,16 @@ export default function BrandPage() {
             <img
               src={`${basePath}/brand/logo-stacked-color.svg`}
               alt="GRE Compass stacked logo"
+              width={260}
+              height={158}
               className="h-24 w-auto max-w-full"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${basePath}/brand/wordmark-color.svg`}
               alt="GRE Compass wordmark"
+              width={297}
+              height={65}
               className="h-8 w-auto max-w-full"
             />
           </div>
@@ -104,6 +112,8 @@ export default function BrandPage() {
           <img
             src={`${basePath}/brand/logo-horizontal-dark.svg`}
             alt="GRE Compass horizontal logo on dark background"
+            width={377}
+            height={72}
             className="h-auto max-h-14 w-auto max-w-full self-start"
           />
           <div className="flex flex-wrap items-center gap-6">
@@ -111,12 +121,16 @@ export default function BrandPage() {
             <img
               src={`${basePath}/brand/logo-stacked-dark.svg`}
               alt="GRE Compass stacked logo dark variant"
+              width={260}
+              height={158}
               className="h-24 w-auto max-w-full"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${basePath}/brand/wordmark-dark.svg`}
               alt="GRE Compass wordmark dark variant"
+              width={297}
+              height={65}
               className="h-8 w-auto max-w-full"
             />
           </div>
@@ -133,6 +147,8 @@ export default function BrandPage() {
           <img
             src={`${basePath}/brand/logo-horizontal-mono-black.svg`}
             alt="GRE Compass single-color black logo"
+            width={377}
+            height={72}
             className="h-11 w-auto"
           />
           <span className="text-xs font-semibold text-[#5B564D]">Mono black</span>
@@ -145,6 +161,8 @@ export default function BrandPage() {
           <img
             src={`${basePath}/brand/logo-horizontal-mono-white.svg`}
             alt="GRE Compass single-color white logo"
+            width={377}
+            height={72}
             className="h-11 w-auto"
           />
           <span className="text-xs font-semibold text-[#C4BBAE]">Mono white</span>

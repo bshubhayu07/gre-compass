@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { StudyPlanClient } from "@/components/StudyPlanClient";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/study-plan",
   title: "GRE Study-Plan Generator (4, 8 & 12 Weeks)",
   description:
     "Create a personalized 4, 8, or 12-week GRE study plan based on your target score, diagnostic baseline, test date, and daily hours. Saved locally in your browser.",
-};
+});
 
 export default function StudyPlanPage() {
   return (

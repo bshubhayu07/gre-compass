@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { prisma } from "@/lib/db";
-import { safeJsonParseArray } from "@/lib/security";
+import { getLoanProviders } from "@/lib/queries";
 import { LoansClient } from "@/components/LoansClient";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
-import { PillarBadge } from "@/components/ui/DeskPrimitives";
+import { PillarBadge } from "@/components/ui/PillarBadge";
 import { LoanDoodle } from "@/components/ui/DeskIllustrations";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/loans",
   title: "Education Loans & EMI Calculator",
   description:
     "Compare public-sector Indian banks, private NBFCs, and international no-collateral lenders, calculate moratorium + EMIs, and estimate total cost of study abroad.",
-};
+});
 
 export default async function LoansPage() {
-  const rows = await prisma.loanProvider.findMany({
-    orderBy: [{ interestRateMinPct: "asc" }, { name: "asc" }],
-  });
-
-  const providers = rows.map((r) => ({
-    ...r,
-    documents: safeJsonParseArray(r.documentsJson),
-  }));
+  const providers = await getLoanProviders();
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">

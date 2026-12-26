@@ -1,33 +1,13 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
 import { Bookmark, BookmarkCheck, GitCompare, Search } from "lucide-react";
 import type { ProgramCandidate } from "@/lib/recommender";
-import { COUNTRIES, FIELDS_OF_STUDY, GRE_POLICIES } from "@/lib/validation";
+import { COUNTRIES, FIELDS_OF_STUDY, GRE_POLICIES } from "@/lib/constants";
+import { useShortlist } from "@/lib/browser-storage";
 import { formatGrePolicyLabel, formatMoney } from "@/lib/format";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
-
-const SHORTLIST_KEY = "gre-compass-shortlist";
-const SHORTLIST_EVENT = "gre-compass-shortlist-change";
-
-function readShortlistSnapshot(): string {
-  if (typeof window === "undefined") return "[]";
-  try {
-    return window.localStorage.getItem(SHORTLIST_KEY) ?? "[]";
-  } catch {
-    return "[]";
-  }
-}
-
-function subscribeShortlist(cb: () => void) {
-  window.addEventListener("storage", cb);
-  window.addEventListener(SHORTLIST_EVENT, cb);
-  return () => {
-    window.removeEventListener("storage", cb);
-    window.removeEventListener(SHORTLIST_EVENT, cb);
-  };
-}
 
 function policyBadgeClasses(policy: string): string {
   switch (policy) {
@@ -50,40 +30,15 @@ export function ProgramExplorerClient({
   initialField?: string;
 }) {
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [field, setField] = useState(initialField);
   const [country, setCountry] = useState("ALL");
   const [grePolicy, setGrePolicy] = useState("ALL");
 
-  const rawShortlist = useSyncExternalStore(
-    subscribeShortlist,
-    readShortlistSnapshot,
-    () => "[]",
-  );
-  const shortlist = useMemo<string[]>(() => {
-    try {
-      const arr = JSON.parse(rawShortlist);
-      return Array.isArray(arr)
-        ? arr.filter((x): x is string => typeof x === "string").slice(0, 12)
-        : [];
-    } catch {
-      return [];
-    }
-  }, [rawShortlist]);
-
-  const toggleShortlist = (slug: string) => {
-    const next = shortlist.includes(slug)
-      ? shortlist.filter((s) => s !== slug)
-      : [...shortlist, slug].slice(0, 12);
-    try {
-      window.localStorage.setItem(SHORTLIST_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-    window.dispatchEvent(new Event(SHORTLIST_EVENT));
-  };
+  const { shortlist, toggleShortlist } = useShortlist();
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return programs.filter((p) => {
       if (field !== "ALL" && p.field !== field) return false;
       if (country !== "ALL" && p.university.country !== country) return false;
@@ -93,7 +48,7 @@ export function ProgramExplorerClient({
         .toLowerCase()
         .includes(q);
     });
-  }, [programs, query, field, country, grePolicy]);
+  }, [programs, deferredQuery, field, country, grePolicy]);
 
   const compareHref =
     shortlist.length >= 2

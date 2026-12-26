@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/accessibility",
   title: "Accessibility Statement",
   description:
     "GRE Compass accessibility practices targeting WCAG 2.1 AA compliance with keyboard support, skip links, high contrast, and semantic HTML.",
-};
+});
 
 export default function AccessibilityPage() {
   return (

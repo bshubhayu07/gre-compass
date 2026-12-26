@@ -1,41 +1,14 @@
 import { z } from "zod";
 import { isSafeHttpsUrl } from "@/lib/security";
+import {
+  COUNTRIES,
+  FIELDS_OF_STUDY,
+  GRE_POLICIES,
+  LENDER_CATEGORIES,
+  TIERS,
+} from "@/lib/constants";
 
-export const COUNTRIES = [
-  "USA",
-  "Canada",
-  "UK",
-  "Germany",
-  "Australia",
-  "Ireland",
-] as const;
-
-export const FIELDS_OF_STUDY = [
-  "Computer Science",
-  "Data Science",
-  "AI & Machine Learning",
-  "Electrical & Computer Engineering",
-  "Mechanical Engineering",
-  "Business Analytics",
-  "Biotechnology",
-  "Public Health",
-  "Economics",
-] as const;
-
-export const GRE_POLICIES = [
-  "REQUIRED",
-  "STRONGLY_RECOMMENDED",
-  "OPTIONAL",
-  "NOT_ACCEPTED",
-] as const;
-
-export const TIERS = ["SELECTIVE", "STRONG", "ACCESSIBLE"] as const;
-
-export const LENDER_CATEGORIES = [
-  "PUBLIC_INDIA",
-  "PRIVATE_INDIA",
-  "INTERNATIONAL",
-] as const;
+export { COUNTRIES, FIELDS_OF_STUDY, GRE_POLICIES, LENDER_CATEGORIES, TIERS };
 
 export const recommendRequestSchema = z
   .object({

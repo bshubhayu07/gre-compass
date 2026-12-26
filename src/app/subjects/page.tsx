@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
-import { prisma } from "@/lib/db";
-import { getProgramCandidates } from "@/lib/queries";
-import { safeJsonParseArray } from "@/lib/security";
+import { getProgramCandidates, getSubjectTests } from "@/lib/queries";
 import { formatReadableDate } from "@/lib/format";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { ProgramExplorerClient } from "@/components/ProgramExplorerClient";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/subjects",
   title: "GRE Subject Tests & Program Explorer",
   description:
     "Verified status of GRE Subject Tests currently offered vs discontinued (as of December 2026), plus an interactive explorer for graduate programs across 6 countries and 9 fields.",
-};
+});
 
 export default async function SubjectsPage() {
   const [subjectRows, programs] = await Promise.all([
-    prisma.subjectTest.findMany({
-      orderBy: [{ status: "desc" }, { name: "asc" }],
-    }),
+    getSubjectTests(),
     getProgramCandidates(),
   ]);
 
@@ -61,7 +59,7 @@ export default async function SubjectsPage() {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           {offered.map((s) => {
-            const topics = safeJsonParseArray(s.topicsJson);
+            const topics = s.topics;
             return (
               <article key={s.slug} className="surface-card flex flex-col gap-3 p-6">
                 <div className="flex items-start justify-between gap-2">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 export interface FaqEntry {
@@ -57,7 +57,7 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
             </h3>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   id={panelId}
                   role="region"
                   aria-labelledby={btnId}
@@ -73,7 +73,7 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
                   >
                     {item.a}
                   </p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

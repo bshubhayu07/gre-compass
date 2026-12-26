@@ -1,13 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/db";
-import {
-  checkRateLimit,
-  getClientIp,
-  rateLimitHeaders,
-  safeJsonParseArray,
-} from "@/lib/security";
-import { LENDER_CATEGORIES } from "@/lib/validation";
+import { getLoanProviders } from "@/lib/queries";
+import { checkRateLimit, getClientIp, rateLimitHeaders } from "@/lib/security";
+import { LENDER_CATEGORIES } from "@/lib/constants";
 
 const querySchema = z.object({
   category: z.enum(LENDER_CATEGORIES).optional(),
@@ -45,21 +40,23 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const rows = await prisma.loanProvider.findMany({
-    where: {
-      ...(parsed.data.category ? { category: parsed.data.category } : {}),
-      ...(parsed.data.collateral ? { collateralRequired: parsed.data.collateral } : {}),
-    },
-    orderBy: [{ interestRateMinPct: "asc" }, { name: "asc" }],
+  const allProviders = await getLoanProviders();
+  const providers = allProviders.filter((r) => {
+    if (parsed.data.category && r.category !== parsed.data.category) return false;
+    if (parsed.data.collateral && r.collateralRequired !== parsed.data.collateral) {
+      return false;
+    }
+    return true;
   });
-
-  const providers = rows.map((r) => ({
-    ...r,
-    documents: safeJsonParseArray(r.documentsJson),
-  }));
 
   return NextResponse.json(
     { count: providers.length, providers },
-    { status: 200, headers: rateLimitHeaders(rl) },
+    {
+      status: 200,
+      headers: {
+        ...rateLimitHeaders(rl),
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    },
   );
 }

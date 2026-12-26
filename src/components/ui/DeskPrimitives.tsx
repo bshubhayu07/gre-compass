@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 
+export { PillarBadge, type PillarTone } from "@/components/ui/PillarBadge";
+
+/**
+ * Pure-CSS GPU-composited reveal keeping opacity: 1 immediately so hero LCP
+ * text paints on frame 0 without waiting for JS hydration.
+ */
 export function HeroReveal({
   children,
   delay = 0,
@@ -13,14 +19,12 @@ export function HeroReveal({
   className?: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+    <div
+      style={delay > 0 ? { animationDelay: `${Math.round(delay * 1000)}ms` } : undefined}
+      className={`hero-reveal ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -32,14 +36,14 @@ export function DeskLiftCard({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       whileHover={{ y: -4 }}
       whileTap={{ scale: 0.985 }}
       transition={{ type: "spring", stiffness: 360, damping: 24 }}
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -82,60 +86,6 @@ export function AnimatedCounter({
     <span ref={ref} className="tabular-nums">
       {display}
       {suffix}
-    </span>
-  );
-}
-
-export type PillarTone = "mint" | "sky" | "marigold" | "coral" | "iris" | "neutral";
-
-const PILLAR_STYLE_MAP: Record<PillarTone, React.CSSProperties> = {
-  mint: {
-    backgroundColor: "var(--mint-tint)",
-    color: "var(--mint-ink)",
-    borderColor: "var(--mint-border)",
-  },
-  sky: {
-    backgroundColor: "var(--sky-tint)",
-    color: "var(--sky-ink)",
-    borderColor: "var(--sky-border)",
-  },
-  marigold: {
-    backgroundColor: "var(--marigold-tint)",
-    color: "var(--marigold-ink)",
-    borderColor: "var(--marigold-border)",
-  },
-  coral: {
-    backgroundColor: "var(--coral-tint)",
-    color: "var(--coral-ink)",
-    borderColor: "var(--coral-border)",
-  },
-  iris: {
-    backgroundColor: "var(--iris-tint)",
-    color: "var(--iris-ink)",
-    borderColor: "var(--iris-border)",
-  },
-  neutral: {
-    backgroundColor: "var(--surface-warm)",
-    color: "var(--ink)",
-    borderColor: "var(--border)",
-  },
-};
-
-export function PillarBadge({
-  tone = "neutral",
-  children,
-  className = "",
-}: {
-  tone?: PillarTone;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <span
-      style={PILLAR_STYLE_MAP[tone]}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${className}`}
-    >
-      {children}
     </span>
   );
 }

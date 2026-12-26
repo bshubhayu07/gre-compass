@@ -17,12 +17,14 @@ import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { GlossarySearch } from "@/components/GlossarySearch";
 import { Tooltip } from "@/components/Tooltip";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/gre-guide",
   title: "GRE General Test Guide",
   description:
     "Plain-language guide to the GRE General Test: 5-minute overview, sections, scoring, India fees, Test Center vs At-Home, registration steps, retake rules, accommodations, FAQ, and glossary.",
-};
+});
 
 export default function GreGuidePage() {
   return (
@@ -181,9 +183,15 @@ export default function GreGuidePage() {
           <table className="w-full min-w-[600px] text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
               <tr>
-                <th className="px-4 py-3 font-semibold">Factor</th>
-                <th className="px-4 py-3 font-semibold">Test Center (Prometric)</th>
-                <th className="px-4 py-3 font-semibold">GRE General Test at Home</th>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  Factor
+                </th>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  Test Center (Prometric)
+                </th>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  GRE General Test at Home
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">

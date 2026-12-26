@@ -241,7 +241,7 @@ export function ScoreRangeBar({
         />
         {userScore !== undefined && userScore !== null && (
           <div
-            className="absolute top-1/2 h-4 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2"
+            className="absolute top-1/2 h-4 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2"
             style={{
               left: `${toPct(userScore)}%`,
               backgroundColor: "var(--primary)",

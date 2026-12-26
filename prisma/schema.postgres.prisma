@@ -32,6 +32,7 @@ model University {
 
   @@index([country])
   @@index([tier])
+  @@index([lastVerifiedAt])
 }
 
 model Program {
@@ -121,4 +122,6 @@ model SubjectTest {
   lastVerifiedAt  String
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  @@index([status])
 }

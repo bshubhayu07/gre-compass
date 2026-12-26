@@ -43,9 +43,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 style={{ color: "var(--ink)" }} className="text-sm font-bold">
+            <h2 style={{ color: "var(--ink)" }} className="text-sm font-bold">
               Exam &amp; prep
-            </h3>
+            </h2>
             <ul style={{ color: "var(--ink-muted)" }} className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/gre-guide" className="hover:underline">
@@ -71,9 +71,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 style={{ color: "var(--ink)" }} className="text-sm font-bold">
+            <h2 style={{ color: "var(--ink)" }} className="text-sm font-bold">
               Universities &amp; funding
-            </h3>
+            </h2>
             <ul style={{ color: "var(--ink-muted)" }} className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/recommender" className="hover:underline">
@@ -104,9 +104,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 style={{ color: "var(--ink)" }} className="text-sm font-bold">
+            <h2 style={{ color: "var(--ink)" }} className="text-sm font-bold">
               Trust &amp; privacy
-            </h3>
+            </h2>
             <ul style={{ color: "var(--ink-muted)" }} className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/how-it-works" className="hover:underline">
