@@ -46,7 +46,7 @@ export default function BrandPage() {
     <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <header className="space-y-3">
-        <PillarBadge tone="mint">Brand System • Concept A</PillarBadge>
+        <PillarBadge tone="mint">Official brand identity</PillarBadge>
         <h1
           style={{ color: "var(--ink)" }}
           className="font-display text-3xl font-extrabold sm:text-4xl"
@@ -224,7 +224,7 @@ export default function BrandPage() {
       {/* Colors */}
       <section className="surface-card space-y-4 p-6">
         <h2 style={{ color: "var(--ink)" }} className="font-display text-xl font-bold">
-          Logo colors (from DESIGN.md)
+          Brand color palette
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PALETTE.map((c) => {
@@ -314,13 +314,7 @@ export default function BrandPage() {
       {/* Downloadable SVGs */}
       <section className="surface-card space-y-4 p-6">
         <h2 style={{ color: "var(--ink)" }} className="font-display text-xl font-bold">
-          Download brand files{" "}
-          <code
-            style={{ backgroundColor: "var(--surface-warm)" }}
-            className="rounded-lg px-2 py-0.5 font-mono text-sm font-semibold"
-          >
-            /public/brand/
-          </code>
+          Download logo files (SVG)
         </h2>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {DOWNLOADS.map((d) => (

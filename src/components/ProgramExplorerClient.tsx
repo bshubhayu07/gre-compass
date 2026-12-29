@@ -12,13 +12,13 @@ import { VerifiedBadge } from "@/components/VerifiedBadge";
 function policyBadgeClasses(policy: string): string {
   switch (policy) {
     case "NOT_ACCEPTED":
-      return "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200";
+      return "bg-[var(--mint-tint)] text-[var(--mint-ink)] ";
     case "OPTIONAL":
-      return "bg-sky-100 text-sky-900 dark:bg-sky-950/70 dark:text-sky-200";
+      return "bg-[var(--sky-tint)] text-[var(--sky-ink)] ";
     case "STRONGLY_RECOMMENDED":
-      return "bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200";
+      return "bg-[var(--marigold-tint)] text-[var(--marigold-ink)] ";
     default:
-      return "bg-rose-100 text-rose-900 dark:bg-rose-950/70 dark:text-rose-200";
+      return "bg-[var(--coral-tint)] text-[var(--coral-ink)] ";
   }
 }
 
@@ -60,7 +60,7 @@ export function ProgramExplorerClient({
       <div className="surface-card grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
             aria-hidden="true"
           />
           <label htmlFor="program-search" className="sr-only">
@@ -72,7 +72,7 @@ export function ProgramExplorerClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search university, city, degree..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] py-2 pl-9 pr-3 text-sm text-[var(--ink)]"
           />
         </div>
 
@@ -84,7 +84,7 @@ export function ProgramExplorerClient({
             id="filter-field"
             value={field}
             onChange={(e) => setField(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
           >
             <option value="ALL">All fields (9)</option>
             {FIELDS_OF_STUDY.map((f) => (
@@ -103,7 +103,7 @@ export function ProgramExplorerClient({
             id="filter-country"
             value={country}
             onChange={(e) => setCountry(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
           >
             <option value="ALL">All countries (6)</option>
             {COUNTRIES.map((c) => (
@@ -122,7 +122,7 @@ export function ProgramExplorerClient({
             id="filter-gre"
             value={grePolicy}
             onChange={(e) => setGrePolicy(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
           >
             <option value="ALL">All GRE policies</option>
             {GRE_POLICIES.map((gp) => (
@@ -135,15 +135,14 @@ export function ProgramExplorerClient({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-600 dark:text-slate-300">
-          Showing{" "}
-          <strong className="text-slate-900 dark:text-white">{filtered.length}</strong> of{" "}
+        <p className="text-sm text-[var(--ink-muted)]">
+          Showing <strong className="text-[var(--ink)]">{filtered.length}</strong> of{" "}
           {programs.length} verified programs
         </p>
 
         <Link
           href={compareHref}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-600 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-900 transition hover:bg-teal-100 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-200"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--mint-border)] bg-[var(--mint-tint)] px-3.5 py-2 text-sm font-semibold text-[var(--mint-ink)] transition hover:opacity-90"
         >
           <GitCompare className="h-4 w-4" aria-hidden="true" />
           Compare shortlist ({Math.min(4, shortlist.length)})
@@ -151,7 +150,7 @@ export function ProgramExplorerClient({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="surface-card p-8 text-center text-sm text-slate-600 dark:text-slate-300">
+        <div className="surface-card p-8 text-center text-sm text-[var(--ink-muted)]">
           No programs match these filters. Try widening the field, country, or GRE policy.
         </div>
       ) : (
@@ -162,18 +161,18 @@ export function ProgramExplorerClient({
               <article key={p.slug} className="surface-card flex flex-col gap-3 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                       {p.university.country} • {p.university.city}
                     </p>
-                    <h3 className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+                    <h3 className="mt-0.5 text-base font-bold text-[var(--ink)]">
                       <Link
                         href={`/programs/${p.slug}`}
-                        className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+                        className="hover:text-[var(--mint-ink)] hover:underline"
                       >
                         {p.university.name}
                       </Link>
                     </h3>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <p className="text-sm font-medium text-[var(--ink-muted)]">
                       {p.degreeName}
                     </p>
                   </div>
@@ -188,8 +187,8 @@ export function ProgramExplorerClient({
                     }
                     className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                       saved
-                        ? "bg-teal-700 text-white dark:bg-teal-500 dark:text-slate-950"
-                        : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        ? "bg-[var(--primary)] text-[var(--on-primary)] "
+                        : "border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-warm)]   "
                     }`}
                   >
                     {saved ? (
@@ -202,7 +201,7 @@ export function ProgramExplorerClient({
                 </div>
 
                 <div className="flex flex-wrap gap-2 text-xs">
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <span className="rounded-full bg-[var(--surface-warm)] px-2.5 py-0.5 font-medium text-[var(--ink-muted)]">
                     {p.field}
                   </span>
                   <span
@@ -214,25 +213,21 @@ export function ProgramExplorerClient({
                   </span>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs sm:grid-cols-3 dark:bg-slate-800/60">
+                <dl className="grid grid-cols-2 gap-2 rounded-xl bg-[var(--surface-warm)] p-3 text-xs sm:grid-cols-3">
                   <div>
-                    <dt className="text-slate-500 dark:text-slate-400">
-                      Tuition (approx.)
-                    </dt>
-                    <dd className="font-bold text-slate-900 dark:text-white">
+                    <dt className="text-[var(--ink-muted)]">Tuition (approx.)</dt>
+                    <dd className="font-bold text-[var(--ink)]">
                       {formatMoney(p.tuitionAmount, p.tuitionCurrency)}/
                       {p.tuitionPeriod === "YEAR" ? "yr" : "total"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500 dark:text-slate-400">Duration</dt>
-                    <dd className="font-bold text-slate-900 dark:text-white">
-                      {p.durationMonths} mo
-                    </dd>
+                    <dt className="text-[var(--ink-muted)]">Duration</dt>
+                    <dd className="font-bold text-[var(--ink)]">{p.durationMonths} mo</dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500 dark:text-slate-400">Min GPA (4.0)</dt>
-                    <dd className="font-bold text-slate-900 dark:text-white">
+                    <dt className="text-[var(--ink-muted)]">Min GPA (4.0)</dt>
+                    <dd className="font-bold text-[var(--ink)]">
                       {p.gpaMin4 !== null ? p.gpaMin4.toFixed(1) : "Not available"}
                     </dd>
                   </div>

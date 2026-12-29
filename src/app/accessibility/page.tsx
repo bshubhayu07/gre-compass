@@ -11,10 +11,10 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AccessibilityPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+      <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
         Accessibility Statement
       </h1>
-      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-[var(--ink-muted)]">
         <p>
           GRE Compass aims to meet <strong>WCAG 2.1 Level AA</strong> guidelines across
           mobile and desktop viewports:

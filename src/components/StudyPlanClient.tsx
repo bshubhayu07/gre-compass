@@ -147,9 +147,7 @@ export function StudyPlanClient() {
     <div className="space-y-8">
       <div className="surface-card no-print grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 lg:grid-cols-3">
         <fieldset>
-          <legend className="text-sm font-semibold text-slate-900 dark:text-white">
-            Plan length
-          </legend>
+          <legend className="text-sm font-semibold text-[var(--ink)]">Plan length</legend>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {([4, 8, 12] as const).map((w) => (
               <button
@@ -159,8 +157,8 @@ export function StudyPlanClient() {
                 aria-pressed={prefs.weeks === w}
                 className={`rounded-lg py-2 text-sm font-semibold transition ${
                   prefs.weeks === w
-                    ? "bg-teal-700 text-white dark:bg-teal-500 dark:text-slate-950"
-                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    ? "bg-[var(--primary)] text-[var(--on-primary)] "
+                    : "border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-warm)]   "
                 }`}
               >
                 {w} weeks
@@ -172,12 +170,10 @@ export function StudyPlanClient() {
         <div>
           <label
             htmlFor="sp-target"
-            className="flex justify-between text-sm font-semibold text-slate-900 dark:text-white"
+            className="flex justify-between text-sm font-semibold text-[var(--ink)]"
           >
             <span>Target total score</span>
-            <span className="text-teal-700 dark:text-teal-400">
-              {prefs.targetScore}/340
-            </span>
+            <span className="text-[var(--mint-ink)]">{prefs.targetScore}/340</span>
           </label>
           <input
             id="sp-target"
@@ -187,15 +183,12 @@ export function StudyPlanClient() {
             step={1}
             value={prefs.targetScore}
             onChange={(e) => updatePrefs({ targetScore: Number(e.target.value) })}
-            className="mt-3 w-full accent-teal-700"
+            className="mt-3 w-full accent-[var(--mint-solid)]"
           />
         </div>
 
         <div>
-          <label
-            htmlFor="sp-current"
-            className="text-sm font-semibold text-slate-900 dark:text-white"
-          >
+          <label htmlFor="sp-current" className="text-sm font-semibold text-[var(--ink)]">
             Current diagnostic score (optional)
           </label>
           <input
@@ -206,19 +199,17 @@ export function StudyPlanClient() {
             value={prefs.currentScore}
             onChange={(e) => updatePrefs({ currentScore: e.target.value })}
             placeholder="e.g. 300"
-            className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="mt-2 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
           />
         </div>
 
         <div>
           <label
             htmlFor="sp-hours"
-            className="flex justify-between text-sm font-semibold text-slate-900 dark:text-white"
+            className="flex justify-between text-sm font-semibold text-[var(--ink)]"
           >
             <span>Hours per day (6 days/wk)</span>
-            <span className="text-teal-700 dark:text-teal-400">
-              {prefs.hoursPerDay} hrs
-            </span>
+            <span className="text-[var(--mint-ink)]">{prefs.hoursPerDay} hrs</span>
           </label>
           <input
             id="sp-hours"
@@ -228,15 +219,12 @@ export function StudyPlanClient() {
             step={0.5}
             value={prefs.hoursPerDay}
             onChange={(e) => updatePrefs({ hoursPerDay: Number(e.target.value) })}
-            className="mt-3 w-full accent-teal-700"
+            className="mt-3 w-full accent-[var(--mint-solid)]"
           />
         </div>
 
         <div>
-          <label
-            htmlFor="sp-date"
-            className="text-sm font-semibold text-slate-900 dark:text-white"
-          >
+          <label htmlFor="sp-date" className="text-sm font-semibold text-[var(--ink)]">
             Target test date (optional)
           </label>
           <input
@@ -244,14 +232,14 @@ export function StudyPlanClient() {
             type="date"
             value={prefs.testDateIso}
             onChange={(e) => updatePrefs({ testDateIso: e.target.value })}
-            className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="mt-2 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
           />
         </div>
 
         <div>
           <label
             htmlFor="sp-priority"
-            className="text-sm font-semibold text-slate-900 dark:text-white"
+            className="text-sm font-semibold text-[var(--ink)]"
           >
             Section emphasis
           </label>
@@ -266,7 +254,7 @@ export function StudyPlanClient() {
                   | "VERBAL_FOCUS",
               })
             }
-            className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="mt-2 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
           >
             <option value="BALANCED">Balanced (50/50)</option>
             <option value="QUANT_FOCUS">Extra Quant Focus (60/40)</option>
@@ -275,19 +263,19 @@ export function StudyPlanClient() {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-teal-200 bg-teal-50/70 p-5 sm:flex-row sm:items-center dark:border-teal-900/70 dark:bg-teal-950/40">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--mint-border)] bg-[var(--mint-tint)] p-5 sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <p className="text-lg font-bold text-slate-900 dark:text-white">
+          <p className="text-lg font-bold text-[var(--ink)]">
             {plan.weeks}-Week Plan • ~{plan.totalHours} total study hours
           </p>
-          <p className="text-sm text-slate-700 dark:text-slate-300">
+          <p className="text-sm text-[var(--ink-muted)]">
             {plan.intensityLabel}
             {plan.scoreGap !== null && plan.scoreGap > 0
               ? ` • Target gain: +${plan.scoreGap} points`
               : ""}
           </p>
           {plan.paceWarning && (
-            <p className="pt-1 text-xs font-medium text-amber-800 dark:text-amber-200">
+            <p className="pt-1 text-xs font-medium text-[var(--marigold-ink)]">
               {plan.paceWarning}
             </p>
           )}
@@ -297,7 +285,7 @@ export function StudyPlanClient() {
           <button
             type="button"
             onClick={downloadIcs}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-xs font-semibold text-[var(--on-primary)] hover:opacity-90"
           >
             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
             Export .ics
@@ -305,7 +293,7 @@ export function StudyPlanClient() {
           <button
             type="button"
             onClick={downloadTxt}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-warm)]"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Download .txt
@@ -313,7 +301,7 @@ export function StudyPlanClient() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-warm)]"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             Print
@@ -326,35 +314,35 @@ export function StudyPlanClient() {
           <article key={w.week} className="surface-card flex flex-col gap-3 p-5">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-teal-700 dark:text-teal-400">
+                <p className="text-xs font-bold uppercase tracking-wide text-[var(--mint-ink)]">
                   Week {w.week}
                   {w.startDateIso ? ` • Starting ${w.startDateIso}` : ""}
                 </p>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-[var(--ink)]">
                   {w.phase}: {w.focusTitle}
                 </h3>
               </div>
-              <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <span className="shrink-0 rounded-full bg-[var(--surface-warm)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
                 {w.hoursTarget} hrs
               </span>
             </div>
 
-            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <div className="space-y-2 text-sm text-[var(--ink-muted)]">
               <div>
-                <strong className="text-slate-900 dark:text-white">Quant:</strong>{" "}
+                <strong className="text-[var(--ink)]">Quant:</strong>{" "}
                 {w.quantTasks.join(" • ")}
               </div>
               <div>
-                <strong className="text-slate-900 dark:text-white">Verbal:</strong>{" "}
+                <strong className="text-[var(--ink)]">Verbal:</strong>{" "}
                 {w.verbalTasks.join(" • ")}
               </div>
               <div>
-                <strong className="text-slate-900 dark:text-white">AWA:</strong>{" "}
+                <strong className="text-[var(--ink)]">AWA:</strong>{" "}
                 {w.awaTasks.join(" • ")}
               </div>
             </div>
 
-            <p className="mt-auto rounded-xl bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
+            <p className="mt-auto rounded-xl bg-[var(--surface-warm)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)]">
               <strong>Weekly milestone:</strong> {w.milestone}
             </p>
           </article>

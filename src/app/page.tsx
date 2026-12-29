@@ -599,10 +599,11 @@ export default async function HomePage() {
             <Link
               href="/subjects"
               style={{
-                backgroundColor: "var(--marigold-block)",
+                backgroundColor: "#F6C95E",
                 color: "#1F1D1A",
+                borderColor: "rgba(31, 29, 26, 0.14)",
               }}
-              className="rounded-full px-5 py-3 text-sm font-bold transition hover:scale-[1.03] active:scale-[0.97]"
+              className="rounded-full border-[1.5px] px-5 py-3 text-sm font-bold transition hover:scale-[1.03] active:scale-[0.97]"
             >
               Explore subjects
             </Link>

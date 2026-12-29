@@ -184,12 +184,12 @@ export function HeroDeskIllustration({ className = "" }: { className?: string })
       </g>
 
       {/* Loan EMI mini pill card */}
-      <g transform="translate(198, 224) rotate(-3)">
+      <g transform="translate(198, 222) rotate(-3)">
         <rect
           x="0"
           y="0"
           width="178"
-          height="84"
+          height="94"
           rx="20"
           style={{
             fill: "var(--marigold-tint)",
@@ -199,19 +199,19 @@ export function HeroDeskIllustration({ className = "" }: { className?: string })
         />
         <text
           x="20"
-          y="29"
+          y="25"
           fontSize="11"
           fontWeight="700"
           style={{ fill: "var(--marigold-ink)" }}
         >
           Study loan plan
         </text>
-        {/* Friendly bar chart */}
-        {[26, 34, 42, 30, 48, 38].map((h, i) => (
+        {/* Friendly bar chart with clear headroom below label */}
+        {[20, 27, 34, 24, 40, 31].map((h, i) => (
           <rect
             key={i}
             x={20 + i * 24}
-            y={70 - h}
+            y={80 - h}
             width="14"
             height={h}
             rx="5"

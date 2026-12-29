@@ -14,21 +14,21 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <header className="space-y-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mint-tint)] px-3 py-1 text-xs font-semibold text-[var(--mint-ink)]">
           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           Zero login • Zero score storage
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Privacy Policy
         </h1>
-        <p className="text-base text-slate-600 dark:text-slate-300">
+        <p className="text-base text-[var(--ink-muted)]">
           Written in plain English — no legal mazes. Here is exactly what happens to your
           information when you use GRE Compass.
         </p>
       </header>
 
-      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-[var(--ink-muted)]">
+        <h2 className="text-lg font-bold text-[var(--ink)]">
           1. We do not store or log your scores or finances
         </h2>
         <p>
@@ -49,8 +49,8 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-[var(--ink-muted)]">
+        <h2 className="text-lg font-bold text-[var(--ink)]">
           2. What stays in your browser (localStorage)
         </h2>
         <p>
@@ -74,10 +74,8 @@ export default function PrivacyPage() {
         <p>You can clear all of these anytime by clearing your browser site data.</p>
       </section>
 
-      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-          3. Shareable links
-        </h2>
+      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-[var(--ink-muted)]">
+        <h2 className="text-lg font-bold text-[var(--ink)]">3. Shareable links</h2>
         <p>
           When you click <em>Copy shareable link</em> in the Recommender, your wizard
           inputs are placed inside the URL <strong>fragment</strong> (after{" "}
@@ -87,13 +85,10 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+      <section className="surface-card space-y-3 p-6 text-sm leading-relaxed text-[var(--ink-muted)]">
         <div className="flex items-center gap-2">
-          <ShieldCheck
-            className="h-5 w-5 text-teal-700 dark:text-teal-400"
-            aria-hidden="true"
-          />
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+          <ShieldCheck className="h-5 w-5 text-[var(--mint-ink)]" aria-hidden="true" />
+          <h2 className="text-lg font-bold text-[var(--ink)]">
             4. No ads, no third-party trackers, no cookies
           </h2>
         </div>
@@ -102,7 +97,7 @@ export default function PrivacyPage() {
           and zero tracking cookies. External links to official ETS, university, or lender
           pages open in a new tab under their own privacy policies.
         </p>
-        <p className="pt-2 text-xs text-slate-500 dark:text-slate-400">
+        <p className="pt-2 text-xs text-[var(--ink-muted)]">
           See also{" "}
           <Link href="/how-it-works" className="underline">
             How recommendations work

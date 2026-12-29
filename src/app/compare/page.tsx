@@ -20,10 +20,10 @@ export default async function ComparePage() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Compare Universities Side by Side
         </h1>
-        <p className="max-w-3xl text-base text-slate-600 dark:text-slate-300">
+        <p className="max-w-3xl text-base text-[var(--ink-muted)]">
           Pick 2 to 4 programs to compare tuition, GRE policy, score guidelines,
           deadlines, and required documents. Copy the URL anytime to share your shortlist.
         </p>
@@ -31,7 +31,7 @@ export default async function ComparePage() {
 
       <Suspense
         fallback={
-          <div className="surface-card p-8 text-center text-sm text-slate-500">
+          <div className="surface-card p-8 text-center text-sm text-[var(--ink-muted)]">
             Loading comparison tool...
           </div>
         }

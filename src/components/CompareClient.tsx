@@ -95,7 +95,7 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
             value={pickerSlug}
             onChange={(e) => setPickerSlug(e.target.value)}
             disabled={selectedSlugs.length >= 4}
-            className="min-w-[220px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="min-w-[220px] flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] disabled:opacity-50"
           >
             <option value="">
               {selectedSlugs.length >= 4
@@ -112,7 +112,7 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
             type="button"
             onClick={addProgram}
             disabled={!pickerSlug || selectedSlugs.length >= 4}
-            className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-40 dark:bg-teal-500 dark:text-slate-950"
+            className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-sm font-semibold text-[var(--on-primary)] transition hover:opacity-90 disabled:opacity-40"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add
@@ -123,7 +123,7 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
           type="button"
           onClick={copyLink}
           disabled={selected.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-600 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-900 hover:bg-teal-100 disabled:opacity-40 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-200"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--mint-border)] bg-[var(--mint-tint)] px-3.5 py-2 text-sm font-semibold text-[var(--mint-ink)] hover:opacity-90 disabled:opacity-40"
         >
           {copied ? (
             <Check className="h-4 w-4" aria-hidden="true" />
@@ -135,214 +135,321 @@ export function CompareClient({ programs }: { programs: ProgramCandidate[] }) {
       </div>
 
       {selected.length < 2 && (
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-          Add at least <strong>2 programs</strong> (up to 4) to compare them side by side.
-        </p>
+        <div className="space-y-3 rounded-[20px] border border-[var(--marigold-border)] bg-[var(--marigold-tint)] px-4 py-3.5 text-sm text-[var(--marigold-ink)]">
+          <p>
+            Add at least <strong>2 programs</strong> (up to 4) to compare them side by
+            side.
+          </p>
+          {selected.length === 1 && (
+            <div className="flex flex-wrap gap-2">
+              {selected.map((p) => (
+                <span
+                  key={p.slug}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)]"
+                >
+                  {p.university.name} — {p.degreeName}
+                  <button
+                    type="button"
+                    onClick={() => removeProgram(p.slug)}
+                    aria-label={`Remove ${p.university.name}`}
+                    className="rounded-full p-0.5 text-[var(--ink-muted)] hover:bg-[var(--surface-warm)] hover:text-[var(--ink)]"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
       )}
 
-      {selected.length > 0 && (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <table className="w-full min-w-[680px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/60">
-                <th
-                  scope="col"
-                  className="w-44 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
-                >
-                  Criteria
-                </th>
-                {selected.map((p) => (
-                  <th key={p.slug} scope="col" className="px-4 py-3 align-top">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <Link
-                          href={`/programs/${p.slug}`}
-                          className="text-sm font-bold text-slate-900 hover:text-teal-700 hover:underline dark:text-white dark:hover:text-teal-400"
-                        >
-                          {p.university.name}
-                        </Link>
-                        <p className="text-xs font-medium text-teal-700 dark:text-teal-400">
-                          {p.degreeName}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => removeProgram(p.slug)}
-                        aria-label={`Remove ${p.university.name}`}
-                        className="rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700"
-                      >
-                        <X className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </div>
+      {selected.length >= 2 && (
+        <>
+          {/* Mobile stacked comparison cards (zero horizontal clipping on 390px viewports) */}
+          <div className="grid grid-cols-1 gap-4 md:hidden">
+            {selected.map((p) => (
+              <article
+                key={p.slug}
+                className="surface-card flex flex-col gap-3 p-5 text-sm"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <Link
+                      href={`/programs/${p.slug}`}
+                      className="text-base font-bold text-[var(--ink)] hover:text-[var(--mint-ink)] hover:underline"
+                    >
+                      {p.university.name}
+                    </Link>
+                    <p className="text-xs font-semibold text-[var(--mint-ink)]">
+                      {p.degreeName}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                      {p.university.city}, {p.university.country}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeProgram(p.slug)}
+                    aria-label={`Remove ${p.university.name}`}
+                    className="rounded-full p-1.5 text-[var(--ink-muted)] hover:bg-[var(--surface-deep)] hover:text-[var(--ink)]"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <dl className="grid grid-cols-2 gap-3 rounded-2xl bg-[var(--surface-warm)] p-3 text-xs">
+                  <div>
+                    <dt className="text-[var(--ink-muted)]">GRE policy</dt>
+                    <dd className="font-bold text-[var(--ink)]">
+                      {formatGrePolicyLabel(p.grePolicy)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--ink-muted)]">Tuition (approx.)</dt>
+                    <dd className="font-bold text-[var(--ink)]">
+                      {formatMoney(p.tuitionAmount, p.tuitionCurrency)}/
+                      {p.tuitionPeriod === "YEAR" ? "yr" : "program"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--ink-muted)]">Duration</dt>
+                    <dd className="font-semibold text-[var(--ink)]">
+                      {p.durationMonths} months
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--ink-muted)]">Min GPA (4.0)</dt>
+                    <dd className="font-semibold text-[var(--ink)]">
+                      {p.gpaMin4 !== null ? p.gpaMin4.toFixed(1) : "Not available"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--ink-muted)]">GRE Q / V</dt>
+                    <dd className="font-semibold text-[var(--ink)]">
+                      {p.greQuantLow !== null && p.greQuantHigh !== null
+                        ? `${p.greQuantLow}–${p.greQuantHigh}`
+                        : "N/A"}{" "}
+                      /{" "}
+                      {p.greVerbalLow !== null && p.greVerbalHigh !== null
+                        ? `${p.greVerbalLow}–${p.greVerbalHigh}`
+                        : "N/A"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--ink-muted)]">Fall / Spring</dt>
+                    <dd className="font-semibold text-[var(--ink)]">
+                      {p.intakeFall ? (p.deadlineFall ?? "Check site") : "No"} /{" "}
+                      {p.intakeSpring ? (p.deadlineSpring ?? "Check site") : "No"}
+                    </dd>
+                  </div>
+                </dl>
+
+                <VerifiedBadge
+                  lastVerifiedAt={p.lastVerifiedAt}
+                  sourceUrl={p.sourceUrl}
+                  sourceLabel="Official page"
+                />
+              </article>
+            ))}
+          </div>
+
+          <div className="hidden overflow-x-auto rounded-[22px] border border-[var(--border)] bg-[var(--surface)] md:block">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--border)] bg-[var(--surface-warm)]">
+                  <th
+                    scope="col"
+                    className="w-44 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]"
+                  >
+                    Criteria
                   </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Country &amp; City
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-slate-600 dark:text-slate-300"
-                  >
-                    {p.university.city}, {p.university.country}
+                  {selected.map((p) => (
+                    <th key={p.slug} scope="col" className="px-4 py-3 align-top">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <Link
+                            href={`/programs/${p.slug}`}
+                            className="text-sm font-bold text-[var(--ink)] hover:text-[var(--mint-ink)] hover:underline"
+                          >
+                            {p.university.name}
+                          </Link>
+                          <p className="text-xs font-medium text-[var(--mint-ink)]">
+                            {p.degreeName}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeProgram(p.slug)}
+                          aria-label={`Remove ${p.university.name}`}
+                          className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--surface-deep)] hover:text-[var(--ink)]"
+                        >
+                          <X className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Country &amp; City
                   </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  GRE Policy
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 font-semibold text-slate-900 dark:text-white"
-                  >
-                    {formatGrePolicyLabel(p.grePolicy)}
+                  {selected.map((p) => (
+                    <td key={p.slug} className="px-4 py-3 text-[var(--ink-muted)]">
+                      {p.university.city}, {p.university.country}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    GRE Policy
                   </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Tuition (approx.)
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-slate-700 dark:text-slate-200"
-                  >
-                    {formatMoney(p.tuitionAmount, p.tuitionCurrency)}/
-                    {p.tuitionPeriod === "YEAR" ? "yr" : "program"}
-                    {p.tuitionUsdApprox !== null && (
-                      <span className="block text-xs text-slate-500">
-                        (~{formatMoney(p.tuitionUsdApprox, "USD")})
+                  {selected.map((p) => (
+                    <td
+                      key={p.slug}
+                      className="px-4 py-3 font-semibold text-[var(--ink)]"
+                    >
+                      {formatGrePolicyLabel(p.grePolicy)}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Tuition (approx.)
+                  </td>
+                  {selected.map((p) => (
+                    <td key={p.slug} className="px-4 py-3 text-[var(--ink-muted)]">
+                      {formatMoney(p.tuitionAmount, p.tuitionCurrency)}/
+                      {p.tuitionPeriod === "YEAR" ? "yr" : "program"}
+                      {p.tuitionUsdApprox !== null && (
+                        <span className="block text-xs text-[var(--ink-muted)]">
+                          (~{formatMoney(p.tuitionUsdApprox, "USD")})
+                        </span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Duration
+                  </td>
+                  {selected.map((p) => (
+                    <td key={p.slug} className="px-4 py-3 text-[var(--ink-muted)]">
+                      {p.durationMonths} months
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Ranking source
+                  </td>
+                  {selected.map((p) => (
+                    <td
+                      key={p.slug}
+                      className="px-4 py-3 text-xs text-[var(--ink-muted)]"
+                    >
+                      <span className="font-medium text-[var(--ink)]">
+                        {p.university.rankingDisplay}
                       </span>
-                    )}
+                      <span className="block text-[var(--ink-muted)]">
+                        {p.university.rankingSource}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Score ranges (Q / V)
                   </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Duration
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-slate-600 dark:text-slate-300"
-                  >
-                    {p.durationMonths} months
+                  {selected.map((p) => (
+                    <td
+                      key={p.slug}
+                      className="px-4 py-3 text-xs text-[var(--ink-muted)]"
+                    >
+                      Q:{" "}
+                      {p.greQuantLow !== null && p.greQuantHigh !== null
+                        ? `${p.greQuantLow}–${p.greQuantHigh}`
+                        : "Not available"}
+                      <br />
+                      V:{" "}
+                      {p.greVerbalLow !== null && p.greVerbalHigh !== null
+                        ? `${p.greVerbalLow}–${p.greVerbalHigh}`
+                        : "Not available"}
+                      <br />
+                      Min GPA:{" "}
+                      {p.gpaMin4 !== null
+                        ? `${p.gpaMin4.toFixed(1)}/4.0`
+                        : "Not available"}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    English min (IELTS / TOEFL)
                   </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Ranking source
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300"
-                  >
-                    <span className="font-medium text-slate-900 dark:text-white">
-                      {p.university.rankingDisplay}
-                    </span>
-                    <span className="block text-slate-500">
-                      {p.university.rankingSource}
-                    </span>
+                  {selected.map((p) => (
+                    <td
+                      key={p.slug}
+                      className="px-4 py-3 text-xs text-[var(--ink-muted)]"
+                    >
+                      IELTS:{" "}
+                      {p.ieltsMin !== null ? p.ieltsMin.toFixed(1) : "Not available"}
+                      <br />
+                      TOEFL: {p.toeflMin !== null ? p.toeflMin : "Not available"}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Deadlines
                   </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Score ranges (Q / V)
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300"
-                  >
-                    Q:{" "}
-                    {p.greQuantLow !== null && p.greQuantHigh !== null
-                      ? `${p.greQuantLow}–${p.greQuantHigh}`
-                      : "Not available"}
-                    <br />
-                    V:{" "}
-                    {p.greVerbalLow !== null && p.greVerbalHigh !== null
-                      ? `${p.greVerbalLow}–${p.greVerbalHigh}`
-                      : "Not available"}
-                    <br />
-                    Min GPA:{" "}
-                    {p.gpaMin4 !== null ? `${p.gpaMin4.toFixed(1)}/4.0` : "Not available"}
+                  {selected.map((p) => (
+                    <td
+                      key={p.slug}
+                      className="px-4 py-3 text-xs text-[var(--ink-muted)]"
+                    >
+                      Fall: {p.intakeFall ? (p.deadlineFall ?? "Check site") : "No"}
+                      <br />
+                      Spring: {p.intakeSpring ? (p.deadlineSpring ?? "Check site") : "No"}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Required documents
                   </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  English min (IELTS / TOEFL)
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300"
-                  >
-                    IELTS: {p.ieltsMin !== null ? p.ieltsMin.toFixed(1) : "Not available"}
-                    <br />
-                    TOEFL: {p.toeflMin !== null ? p.toeflMin : "Not available"}
+                  {selected.map((p) => (
+                    <td
+                      key={p.slug}
+                      className="px-4 py-3 text-xs text-[var(--ink-muted)]"
+                    >
+                      <ul className="list-disc space-y-0.5 pl-4">
+                        {p.requiredDocuments.map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </ul>
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-[var(--ink-muted)]">
+                    Verification
                   </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Deadlines
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300"
-                  >
-                    Fall: {p.intakeFall ? (p.deadlineFall ?? "Check site") : "No"}
-                    <br />
-                    Spring: {p.intakeSpring ? (p.deadlineSpring ?? "Check site") : "No"}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Required documents
-                </td>
-                {selected.map((p) => (
-                  <td
-                    key={p.slug}
-                    className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300"
-                  >
-                    <ul className="list-disc space-y-0.5 pl-4">
-                      {p.requiredDocuments.map((d) => (
-                        <li key={d}>{d}</li>
-                      ))}
-                    </ul>
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
-                  Verification
-                </td>
-                {selected.map((p) => (
-                  <td key={p.slug} className="px-4 py-3">
-                    <VerifiedBadge
-                      lastVerifiedAt={p.lastVerifiedAt}
-                      sourceUrl={p.sourceUrl}
-                      sourceLabel="Official page"
-                    />
-                  </td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                  {selected.map((p) => (
+                    <td key={p.slug} className="px-4 py-3">
+                      <VerifiedBadge
+                        lastVerifiedAt={p.lastVerifiedAt}
+                        sourceUrl={p.sourceUrl}
+                        sourceLabel="Official page"
+                      />
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   );

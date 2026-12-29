@@ -14,24 +14,24 @@ export default function HowItWorksPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <header className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           How recommendations work
         </h1>
-        <p className="text-base text-slate-600 dark:text-slate-300">
+        <p className="text-base text-[var(--ink-muted)]">
           No black-box ML scores or fake admission percentages — just plain, documented
           rules comparing your profile against verified program data.
         </p>
       </header>
 
       <section className="surface-card space-y-3 p-6">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-xl font-bold text-[var(--ink)]">
           1. Grade scale conversion (indicative)
         </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-[var(--ink-muted)]">
           Because universities in India use 10-point CGPA or percentage scales while North
           American programs quote 4.0 GPAs, we convert grades transparently:
         </p>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
+        <ul className="list-disc space-y-1.5 pl-5 text-sm text-[var(--ink-muted)]">
           <li>
             <strong>10-point CGPA → Percentage:</strong> Common AICTE/CBSE baseline{" "}
             <code>CGPA × 9.5</code> (capped at 100%).
@@ -41,17 +41,17 @@ export default function HowItWorksPage() {
             → 3.4–3.8 • 65–74% → 3.0–3.4 • 55–64% → 2.5–3.0 • 40–54% → 2.0–2.5.
           </li>
         </ul>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-[var(--ink-muted)]">
           Always defer to your university&apos;s official conversion certificate or a
           credential evaluator (such as WES) when applying.
         </p>
       </section>
 
       <section className="surface-card space-y-3 p-6">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-xl font-bold text-[var(--ink)]">
           2. Discrete signal rules (no magic weights)
         </h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm text-slate-600 dark:text-slate-300">
+        <ul className="list-disc space-y-2 pl-5 text-sm text-[var(--ink-muted)]">
           <li>
             <strong>GRE Policy Check:</strong> If a program is{" "}
             <em>Not Accepted / Test-Blind</em>, GRE scores are ignored. If{" "}
@@ -78,12 +78,12 @@ export default function HowItWorksPage() {
       </section>
 
       <section className="surface-card space-y-3 p-6">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-xl font-bold text-[var(--ink)]">
           3. Ambitious / Target / Safe bucket rules
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700">
+            <thead className="border-b border-[var(--border)] text-xs uppercase text-[var(--ink-muted)]">
               <tr>
                 <th scope="col" className="py-2 pr-4">
                   University Tier
@@ -99,27 +99,21 @@ export default function HowItWorksPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-slate-600 dark:divide-slate-800 dark:text-slate-300">
+            <tbody className="divide-y divide-[var(--border)] text-[var(--ink-muted)]">
               <tr>
-                <td className="py-2 pr-4 font-semibold text-slate-900 dark:text-white">
-                  Selective
-                </td>
+                <td className="py-2 pr-4 font-semibold text-[var(--ink)]">Selective</td>
                 <td className="py-2 pr-4">Signals &lt; 3</td>
                 <td className="py-2 pr-4">Signals ≥ 3</td>
                 <td className="py-2">— (never labeled Safe)</td>
               </tr>
               <tr>
-                <td className="py-2 pr-4 font-semibold text-slate-900 dark:text-white">
-                  Strong
-                </td>
+                <td className="py-2 pr-4 font-semibold text-[var(--ink)]">Strong</td>
                 <td className="py-2 pr-4">Signals ≤ −2</td>
                 <td className="py-2 pr-4">Signals −1 to +1</td>
                 <td className="py-2">Signals ≥ +2</td>
               </tr>
               <tr>
-                <td className="py-2 pr-4 font-semibold text-slate-900 dark:text-white">
-                  Accessible
-                </td>
+                <td className="py-2 pr-4 font-semibold text-[var(--ink)]">Accessible</td>
                 <td className="py-2 pr-4">Signals ≤ −3</td>
                 <td className="py-2 pr-4">Signals −2 to −1</td>
                 <td className="py-2">Signals ≥ 0</td>
@@ -132,13 +126,13 @@ export default function HowItWorksPage() {
       <div className="flex flex-wrap gap-3">
         <Link
           href="/recommender"
-          className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+          className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--on-primary)] hover:opacity-90"
         >
           Try the recommender
         </Link>
         <Link
           href="/credits"
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-warm)]"
         >
           View data sources &amp; credits
         </Link>

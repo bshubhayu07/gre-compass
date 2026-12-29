@@ -67,13 +67,14 @@ export function AnimatedCounter({
       return;
     }
     const start = performance.now();
-    const durationMs = 680;
+    const durationMs = 420;
+    const fromVal = Math.max(0, Math.round(value * 0.72));
     let rafId = 0;
 
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / durationMs);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(eased * value));
+      setDisplay(Math.round(fromVal + eased * (value - fromVal)));
       if (progress < 1) {
         rafId = requestAnimationFrame(tick);
       }

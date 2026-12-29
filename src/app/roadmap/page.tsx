@@ -14,10 +14,10 @@ export default function RoadmapPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           12-Month Application Roadmap
         </h1>
-        <p className="max-w-3xl text-base text-slate-600 dark:text-slate-300">
+        <p className="max-w-3xl text-base text-[var(--ink-muted)]">
           Follow this milestone checklist from passport check to visa interview. Check
           items off privately in your browser, download your list, or export deadline
           reminders to your calendar app.

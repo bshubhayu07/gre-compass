@@ -34,14 +34,14 @@ const TOTAL_STEPS = 5;
 
 const DEFAULT_FORM: RecommendRequestInput = {
   notTakingGre: false,
-  greVerbal: 155,
-  greQuant: 165,
+  greVerbal: 154,
+  greQuant: 162,
   greAwa: 4.0,
   gpaScale: "CGPA_10",
-  gpaValue: 8.2,
+  gpaValue: 7.8,
   field: "Computer Science",
-  countries: ["USA", "Canada", "Germany"],
-  budgetMaxUsdPerYear: 40000,
+  countries: ["USA", "Canada", "Germany", "Ireland"],
+  budgetMaxUsdPerYear: 45000,
   intake: "FALL",
   workExperienceYears: 1,
   researchPapers: 0,
@@ -219,18 +219,18 @@ export function RecommenderClient({
     <section className="space-y-3" aria-label={`${title} recommendations`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
+          <h3 className="flex items-center gap-2 text-xl font-bold text-[var(--ink)]">
             <span className={`rounded-full px-3 py-0.5 text-xs font-bold ${badgeStyle}`}>
               {title}
             </span>
             <span>{items.length} program(s)</span>
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{subtitle}</p>
+          <p className="mt-1 text-xs text-[var(--ink-muted)]">{subtitle}</p>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <p className="surface-card p-4 text-sm text-slate-500 dark:text-slate-400">
+        <p className="surface-card p-4 text-sm text-[var(--ink-muted)]">
           No programs landed in {title} for your current filters.
         </p>
       ) : (
@@ -241,18 +241,18 @@ export function RecommenderClient({
               <article key={p.slug} className="surface-card flex flex-col gap-3 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                       {p.university.country} • {p.university.city}
                     </p>
-                    <h4 className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+                    <h4 className="mt-0.5 text-base font-bold text-[var(--ink)]">
                       <Link
                         href={`/programs/${p.slug}`}
-                        className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+                        className="hover:text-[var(--mint-ink)] hover:underline"
                       >
                         {p.university.name}
                       </Link>
                     </h4>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <p className="text-sm font-medium text-[var(--ink-muted)]">
                       {p.degreeName}
                     </p>
                   </div>
@@ -262,8 +262,8 @@ export function RecommenderClient({
                     aria-pressed={saved}
                     className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                       saved
-                        ? "bg-teal-700 text-white dark:bg-teal-500 dark:text-slate-950"
-                        : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        ? "bg-[var(--primary)] text-[var(--on-primary)] "
+                        : "border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-warm)]   "
                     }`}
                   >
                     {saved ? (
@@ -277,55 +277,53 @@ export function RecommenderClient({
 
                 {/* Flags */}
                 <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <span className="rounded-full bg-[var(--surface-warm)] px-2.5 py-0.5 text-[var(--ink-muted)]">
                     {formatGrePolicyLabel(p.grePolicy)}
                   </span>
                   {p.withinBudget === true && (
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200">
+                    <span className="rounded-full bg-[var(--mint-tint)] px-2.5 py-0.5 text-[var(--mint-ink)]">
                       Within budget
                     </span>
                   )}
                   {p.withinBudget === false && (
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200">
+                    <span className="rounded-full bg-[var(--marigold-tint)] px-2.5 py-0.5 text-[var(--marigold-ink)]">
                       Above tuition budget
                     </span>
                   )}
                 </div>
 
                 {/* Plain-language reasons */}
-                <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--ink-muted)]">
                   {p.reasons.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
 
                 {/* Transparency metrics */}
-                <div className="space-y-2 rounded-xl bg-slate-50 p-3 text-xs dark:bg-slate-800/60">
+                <div className="space-y-2 rounded-xl bg-[var(--surface-warm)] p-3 text-xs">
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     <div>
-                      <span className="block text-slate-500 dark:text-slate-400">
+                      <span className="block text-[var(--ink-muted)]">
                         Tuition (approx.)
                       </span>
-                      <strong className="text-slate-900 dark:text-white">
+                      <strong className="text-[var(--ink)]">
                         {formatMoney(p.tuitionAmount, p.tuitionCurrency)}/
                         {p.tuitionPeriod === "YEAR" ? "yr" : "total"}
                       </strong>
                     </div>
                     <div>
-                      <span className="block text-slate-500 dark:text-slate-400">
+                      <span className="block text-[var(--ink-muted)]">
                         Acceptance rate
                       </span>
-                      <strong className="text-slate-900 dark:text-white">
+                      <strong className="text-[var(--ink)]">
                         {p.university.acceptanceRatePct !== null
                           ? `${p.university.acceptanceRatePct}%`
                           : "Not available"}
                       </strong>
                     </div>
                     <div>
-                      <span className="block text-slate-500 dark:text-slate-400">
-                        Min GPA (4.0)
-                      </span>
-                      <strong className="text-slate-900 dark:text-white">
+                      <span className="block text-[var(--ink-muted)]">Min GPA (4.0)</span>
+                      <strong className="text-[var(--ink)]">
                         {p.gpaMin4 !== null ? p.gpaMin4.toFixed(1) : "Not available"}
                       </strong>
                     </div>
@@ -336,7 +334,7 @@ export function RecommenderClient({
                     high={p.greQuantHigh}
                     userScore={form.notTakingGre ? null : form.greQuant}
                   />
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[var(--ink-muted)]">
                     {p.dataTransparencyNote}
                   </p>
                 </div>
@@ -363,15 +361,15 @@ export function RecommenderClient({
         <div className="surface-card space-y-4 p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-teal-700 dark:text-teal-400">
+              <p className="text-xs font-bold uppercase tracking-wide text-[var(--mint-ink)]">
                 Guidance Summary • Not a prediction or guarantee
               </p>
-              <h2 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
+              <h2 className="mt-1 text-2xl font-bold text-[var(--ink)]">
                 {result.totalMatched} matching programs found
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Converted GPA:{" "}
-                <strong className="text-slate-900 dark:text-white">
+                <strong className="text-[var(--ink)]">
                   {result.convertedGpa.gpa4.toFixed(2)} / 4.0
                 </strong>{" "}
                 ({result.convertedGpa.percentage}% / {result.convertedGpa.cgpa10} CGPA) •{" "}
@@ -388,7 +386,7 @@ export function RecommenderClient({
                   setResult(null);
                   setStep(1);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-warm)]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Edit answers
@@ -396,7 +394,7 @@ export function RecommenderClient({
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-teal-600 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-100 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--mint-border)] bg-[var(--mint-tint)] px-3.5 py-2 text-xs font-semibold text-[var(--mint-ink)] hover:opacity-90"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -407,7 +405,7 @@ export function RecommenderClient({
               </button>
               <Link
                 href={compareHref}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-xs font-semibold text-[var(--on-primary)] hover:opacity-90"
               >
                 <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
                 Compare ({Math.min(4, shortlist.length)})
@@ -415,7 +413,7 @@ export function RecommenderClient({
             </div>
           </div>
 
-          <p className="rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="rounded-xl bg-[var(--marigold-tint)] p-3 text-xs leading-relaxed text-[var(--marigold-ink)]">
             <strong>Important:</strong> {result.disclaimer}{" "}
             <Link href="/how-it-works" className="underline">
               See how recommendations work
@@ -428,19 +426,19 @@ export function RecommenderClient({
           "Ambitious",
           "Reach programs where admission is highly competitive relative to your current profile.",
           result.ambitious,
-          "bg-rose-100 text-rose-900 dark:bg-rose-950/70 dark:text-rose-200",
+          "bg-[var(--coral-tint)] text-[var(--coral-ink)] ",
         )}
         {renderBucket(
           "Target",
           "Balanced programs matching your academic tier and GRE policy.",
           result.target,
-          "bg-sky-100 text-sky-900 dark:bg-sky-950/70 dark:text-sky-200",
+          "bg-[var(--sky-tint)] text-[var(--sky-ink)] ",
         )}
         {renderBucket(
           "Safe",
           "Programs where your profile clears published minimums or typical tier benchmarks.",
           result.safe,
-          "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200",
+          "bg-[var(--mint-tint)] text-[var(--mint-ink)] ",
         )}
       </div>
     );
@@ -451,15 +449,15 @@ export function RecommenderClient({
     <div className="mx-auto max-w-2xl space-y-6">
       {/* Progress */}
       <div className="space-y-2">
-        <div className="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+        <div className="flex justify-between text-xs font-semibold text-[var(--ink-muted)]">
           <span>
             Step {step} of {TOTAL_STEPS}
           </span>
           <span>{Math.round((step / TOTAL_STEPS) * 100)}% complete</span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-deep)]">
           <div
-            className="h-full rounded-full bg-teal-600 transition-all dark:bg-teal-400"
+            className="h-full rounded-full bg-[var(--mint-solid)] transition-all"
             style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
           />
         </div>
@@ -469,23 +467,23 @@ export function RecommenderClient({
         {step === 1 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold text-[var(--ink)]">
                 What are your GRE scores?
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Enter target/actual scores, or skip if you&apos;re applying without the
                 GRE.
               </p>
             </div>
 
-            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3.5 text-sm font-medium text-slate-900 dark:border-slate-700 dark:text-white">
+            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--border)] p-3.5 text-sm font-medium text-[var(--ink)]">
               <input
                 type="checkbox"
                 checked={form.notTakingGre}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, notTakingGre: e.target.checked }))
                 }
-                className="h-4 w-4 accent-teal-700"
+                className="h-4 w-4 accent-[var(--mint-solid)]"
               />
               I&apos;m not taking the GRE (prioritize Optional / Not Considered programs)
             </label>
@@ -493,7 +491,7 @@ export function RecommenderClient({
             {!form.notTakingGre && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="text-xs font-semibold text-[var(--ink-muted)]">
                     Quantitative (130–170)
                   </span>
                   <input
@@ -507,12 +505,12 @@ export function RecommenderClient({
                         greQuant: Number(e.target.value),
                       }))
                     }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
                   />
                 </label>
 
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="text-xs font-semibold text-[var(--ink-muted)]">
                     Verbal (130–170)
                   </span>
                   <input
@@ -526,12 +524,12 @@ export function RecommenderClient({
                         greVerbal: Number(e.target.value),
                       }))
                     }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
                   />
                 </label>
 
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="text-xs font-semibold text-[var(--ink-muted)]">
                     AWA (0.0–6.0)
                   </span>
                   <input
@@ -546,7 +544,7 @@ export function RecommenderClient({
                         greAwa: Number(e.target.value),
                       }))
                     }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
                   />
                 </label>
               </div>
@@ -557,10 +555,10 @@ export function RecommenderClient({
         {step === 2 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold text-[var(--ink)]">
                 What is your undergraduate grade?
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Choose your native university scale — we convert it transparently below.
               </p>
             </div>
@@ -588,8 +586,8 @@ export function RecommenderClient({
                   aria-pressed={form.gpaScale === s.id}
                   className={`rounded-lg py-2.5 text-xs font-semibold transition sm:text-sm ${
                     form.gpaScale === s.id
-                      ? "bg-teal-700 text-white dark:bg-teal-500 dark:text-slate-950"
-                      : "border border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                      ? "bg-[var(--primary)] text-[var(--on-primary)] "
+                      : "border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)]   "
                   }`}
                 >
                   {s.label}
@@ -598,7 +596,7 @@ export function RecommenderClient({
             </div>
 
             <label className="block space-y-1">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="text-xs font-semibold text-[var(--ink-muted)]">
                 Your grade (
                 {form.gpaScale === "PERCENTAGE"
                   ? "0–100"
@@ -622,12 +620,12 @@ export function RecommenderClient({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, gpaValue: Number(e.target.value) }))
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--ink)]"
               />
             </label>
 
             {liveConversion && (
-              <div className="rounded-xl bg-teal-50 p-4 text-xs text-teal-950 dark:bg-teal-950/50 dark:text-teal-100">
+              <div className="rounded-xl border border-[var(--mint-border)] bg-[var(--mint-tint)] p-4 text-xs text-[var(--mint-ink)]">
                 <p className="font-semibold">Indicative equivalent across scales:</p>
                 <div className="mt-2 grid grid-cols-3 gap-2 font-bold">
                   <span>{liveConversion.gpa4.toFixed(2)} / 4.0</span>
@@ -643,19 +641,19 @@ export function RecommenderClient({
         {step === 3 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold text-[var(--ink)]">
                 Which field and intake are you targeting?
               </h2>
             </div>
 
             <label className="block space-y-1">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="text-xs font-semibold text-[var(--ink-muted)]">
                 Target field of study
               </span>
               <select
                 value={form.field}
                 onChange={(e) => setForm((prev) => ({ ...prev, field: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--ink)]"
               >
                 <option value="ALL">Explore all 9 fields</option>
                 {FIELDS_OF_STUDY.map((f) => (
@@ -667,7 +665,7 @@ export function RecommenderClient({
             </label>
 
             <div>
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="text-xs font-semibold text-[var(--ink-muted)]">
                 Preferred intake
               </span>
               <div className="mt-2 grid grid-cols-3 gap-2">
@@ -679,8 +677,8 @@ export function RecommenderClient({
                     aria-pressed={form.intake === intake}
                     className={`rounded-lg py-2.5 text-xs font-semibold transition sm:text-sm ${
                       form.intake === intake
-                        ? "bg-teal-700 text-white dark:bg-teal-500 dark:text-slate-950"
-                        : "border border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        ? "bg-[var(--primary)] text-[var(--on-primary)] "
+                        : "border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)]   "
                     }`}
                   >
                     {intake === "FALL"
@@ -698,10 +696,10 @@ export function RecommenderClient({
         {step === 4 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold text-[var(--ink)]">
                 Preferred countries &amp; annual tuition budget
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Pick one or more destinations. Programs above budget are still shown but
                 clearly flagged.
               </p>
@@ -718,8 +716,8 @@ export function RecommenderClient({
                     aria-pressed={selected}
                     className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
                       selected
-                        ? "border-teal-700 bg-teal-50 text-teal-900 dark:border-teal-400 dark:bg-teal-950/60 dark:text-teal-200"
-                        : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                        ? "border-[var(--mint-solid)] bg-[var(--mint-tint)] text-[var(--mint-ink)]"
+                        : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-warm)]"
                     }`}
                   >
                     {country}
@@ -729,9 +727,9 @@ export function RecommenderClient({
             </div>
 
             <label className="block space-y-1">
-              <span className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="flex justify-between text-xs font-semibold text-[var(--ink-muted)]">
                 <span>Max annual tuition comfort (USD approx.)</span>
-                <span className="text-teal-700 dark:text-teal-400">
+                <span className="text-[var(--mint-ink)]">
                   {formatMoney(form.budgetMaxUsdPerYear ?? 40000, "USD")}/yr
                 </span>
               </span>
@@ -747,7 +745,7 @@ export function RecommenderClient({
                     budgetMaxUsdPerYear: Number(e.target.value),
                   }))
                 }
-                className="w-full accent-teal-700"
+                className="w-full accent-[var(--mint-solid)]"
               />
             </label>
           </div>
@@ -756,17 +754,17 @@ export function RecommenderClient({
         {step === 5 && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold text-[var(--ink)]">
                 Optional extras (holistic profile)
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Skip any field you don&apos;t have yet.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="space-y-1">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <span className="text-xs font-semibold text-[var(--ink-muted)]">
                   Work experience (years)
                 </span>
                 <input
@@ -781,12 +779,12 @@ export function RecommenderClient({
                       workExperienceYears: Number(e.target.value),
                     }))
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <span className="text-xs font-semibold text-[var(--ink-muted)]">
                   Research papers / publications
                 </span>
                 <input
@@ -800,12 +798,12 @@ export function RecommenderClient({
                       researchPapers: Number(e.target.value),
                     }))
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <span className="text-xs font-semibold text-[var(--ink-muted)]">
                   English test taken
                 </span>
                 <select
@@ -817,7 +815,7 @@ export function RecommenderClient({
                       englishScore: null,
                     }))
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
                 >
                   <option value="NONE">Not taken yet</option>
                   <option value="IELTS">IELTS Academic (0–9)</option>
@@ -827,7 +825,7 @@ export function RecommenderClient({
 
               {form.englishTest !== "NONE" && (
                 <label className="space-y-1">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="text-xs font-semibold text-[var(--ink-muted)]">
                     {form.englishTest} score
                   </span>
                   <input
@@ -843,15 +841,15 @@ export function RecommenderClient({
                           e.target.value === "" ? null : Number(e.target.value),
                       }))
                     }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)]"
                   />
                 </label>
               )}
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+            <div className="flex items-start gap-2.5 rounded-xl bg-[var(--surface-warm)] p-3.5 text-xs text-[var(--ink-muted)]">
               <Lock
-                className="mt-0.5 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mint-ink)]"
                 aria-hidden="true"
               />
               <p>
@@ -866,19 +864,19 @@ export function RecommenderClient({
         {error && (
           <p
             role="alert"
-            className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
+            className="rounded-lg border border-[var(--coral-border)] bg-[var(--coral-tint)] px-3 py-2 text-xs font-medium text-[var(--coral-ink)]"
           >
             {error}
           </p>
         )}
 
         {/* Navigation buttons */}
-        <div className="flex items-center justify-between border-t border-slate-200 pt-5 dark:border-slate-800">
+        <div className="flex items-center justify-between border-t border-[var(--border)] pt-5">
           <button
             type="button"
             disabled={step === 1}
             onClick={() => setStep((s) => Math.max(1, s - 1))}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-muted)] transition hover:bg-[var(--surface-warm)] disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back
@@ -888,7 +886,7 @@ export function RecommenderClient({
             <button
               type="button"
               onClick={() => setStep((s) => Math.min(TOTAL_STEPS, s + 1))}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-5 py-2 text-sm font-semibold text-white transition hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-5 py-2 text-sm font-semibold text-[var(--on-primary)] transition hover:opacity-90"
             >
               Next
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -898,7 +896,7 @@ export function RecommenderClient({
               type="button"
               disabled={loading}
               onClick={() => void submitRecommendation(form)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-5 py-2 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60 dark:bg-teal-500 dark:text-slate-950"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-5 py-2 text-sm font-semibold text-[var(--on-primary)] transition hover:opacity-90 disabled:opacity-60"
             >
               {loading ? "Matching programs..." : "See my recommendations"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
